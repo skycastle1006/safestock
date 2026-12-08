@@ -1,0 +1,46 @@
+{
+  "id": "./index.html",
+  "name": "SafeStock - 비상식량 및 생존물품 관리",
+  "short_name": "SafeStock",
+  "description": "비상식량 유통기한 선입선출 관리, A4 체크표 인쇄 및 재난 대처 매뉴얼 앱",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "lang": "ko",
+  "categories": [
+    "utilities",
+    "lifestyle",
+    "food"
+  ],
+  "icons": [
+    {
+      "src": "https://placehold.co/192x192/f97316/ffffff.png?text=SafeStock",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://placehold.co/512x512/f97316/ffffff.png?text=SafeStock",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://placehold.co/512x512/f97316/ffffff.png?text=SafeStock",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://placehold.co/540x960/0f172a/ffffff.png?text=SafeStock+App",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
+  ]
+}
