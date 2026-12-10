@@ -12,35 +12,110 @@
     <link rel="icon" type="image/png" sizes="192x192" href="https://placehold.co/192x192/f97316/ffffff.png?text=SafeStock">
     <link rel="apple-touch-icon" href="https://placehold.co/192x192/f97316/ffffff.png?text=SafeStock">
     <title>SafeStock - 비상식량 및 생존물품 관리</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- html5-qrcode (카메라 바코드 스캔 라이브러리) -->
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <!-- html2pdf.js (A4 세로 규격 PDF 파일 생성 라이브러리) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
     <script>
-        tailwind.config = { theme: { extend: { fontFamily: { sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'] } } } }
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
     </script>
     <style>
-        body { font-family: 'Noto Sans KR', 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; background-color: #f1f5f9; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        @page { size: A4 portrait; margin: 12mm; }
-        @media print {
-            body { background-color: #ffffff !important; color: #000000 !important; padding: 0 !important; margin: 0 !important; }
-            .no-print { display: none !important; }
-            .print-only { display: block !important; }
-            #app-container { max-width: 100% !important; box-shadow: none !important; border: none !important; padding: 0 !important; margin: 0 !important; }
-            table { width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; font-size: 9.5pt !important; }
-            th, td { border: 1px solid #334155 !important; padding: 6px 7px !important; text-align: left !important; word-wrap: break-word !important; word-break: keep-all !important; vertical-align: middle !important; }
-            th { background-color: #f1f5f9 !important; font-weight: bold !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #f1f5f9;
         }
-        .print-only { display: none; }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Netlify 무료 호스팅 하단 광고 배너가 메뉴를 가리지 않도록 숨김 처리 */
+        iframe[src*="netlify"],
+        div[id*="netlify"],
+        a[href*="netlify.com"] {
+            display: none !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+
+        /* A4 세로 인쇄 전용 스타일 (@media print) */
+        @page {
+            size: A4 portrait;
+            margin: 12mm;
+        }
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            #app-container {
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            table {
+                width: 100% !important;
+                table-layout: fixed !important;
+                border-collapse: collapse !important;
+                font-size: 9.5pt !important;
+            }
+            th, td {
+                border: 1px solid #334155 !important;
+                padding: 6px 7px !important;
+                text-align: left !important;
+                word-wrap: break-word !important;
+                word-break: keep-all !important;
+                vertical-align: middle !important;
+            }
+            th {
+                background-color: #f1f5f9 !important;
+                font-weight: bold !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+        .print-only {
+            display: none;
+        }
     </style>
 </head>
 <body class="text-slate-800 antialiased selection:bg-orange-500 selection:text-white">
-    <div id="app-container" class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl relative flex flex-col pb-24">
+
+    <!-- 앱 전체 컨테이너 -->
+    <div id="app-container" class="max-w-md mx-auto min-h-screen bg-slate-50 shadow-2xl relative flex flex-col pb-28">
+        
+        <!-- ==================== A4 세로 인쇄 및 PDF 전용 영역 ==================== -->
         <div class="print-only p-3">
             <div class="flex justify-between items-end border-b-2 border-slate-900 pb-2.5 mb-3">
                 <div>
@@ -52,6 +127,7 @@
                     <p class="mt-0.5 font-semibold">점검자 서명: _____________</p>
                 </div>
             </div>
+            
             <table style="width: 100%; table-layout: fixed; border-collapse: collapse;">
                 <thead>
                     <tr>
@@ -63,13 +139,18 @@
                         <th style="width: 7%; text-align: center;">확인</th>
                     </tr>
                 </thead>
-                <tbody id="print-table-body"></tbody>
+                <tbody id="print-table-body">
+                    <!-- JS로 동적 생성 (동일 품목 묶음 다중 라인 지원) -->
+                </tbody>
             </table>
+
             <div class="mt-4 p-2.5 border border-slate-400 rounded text-[11px] text-slate-700 leading-relaxed">
                 <p class="font-bold mb-1">📌 비상 연락처 및 대피소 메모:</p>
                 <div id="print-contacts-summary" class="space-y-0.5"></div>
             </div>
         </div>
+
+        <!-- ==================== 상단 앱 헤더 ==================== -->
         <header class="no-print bg-slate-900 text-white px-5 pt-5 pb-4 rounded-b-3xl shadow-lg sticky top-0 z-30">
             <div class="flex justify-between items-center">
                 <div class="flex items-center gap-2.5">
@@ -78,11 +159,13 @@
                     </div>
                     <div>
                         <h1 class="text-lg font-extrabold tracking-tight flex items-center gap-1.5">
-                            SafeStock <span class="text-[11px] font-medium bg-slate-800 text-orange-400 px-2 py-0.5 rounded-full border border-slate-700">v2.2</span>
+                            SafeStock <span class="text-[11px] font-medium bg-slate-800 text-orange-400 px-2 py-0.5 rounded-full border border-slate-700">v2.3</span>
                         </h1>
                         <p class="text-[11px] text-slate-400">비상식량 · 바코드 · 가족공유</p>
                     </div>
                 </div>
+                
+                <!-- 우측 상단 액션 버튼 -->
                 <div class="flex items-center gap-1.5">
                     <button onclick="openNotificationModal()" title="유통기한 알림 센터" class="relative p-2.5 bg-slate-800 hover:bg-slate-700 active:scale-95 transition rounded-xl text-slate-200 border border-slate-700">
                         <i data-lucide="bell" class="w-4 h-4 text-amber-400"></i>
@@ -98,7 +181,11 @@
                 </div>
             </div>
         </header>
+
+        <!-- ==================== 탭 1: 비상식량 및 물품 관리 ==================== -->
         <main id="tab-inventory" class="no-print flex-1 px-4 pt-4 space-y-3.5">
+            
+            <!-- 요약 대시보드 카드 -->
             <section class="grid grid-cols-4 gap-2">
                 <button onclick="setFilterStatus('all')" id="stat-card-all" class="stat-card bg-white p-2.5 rounded-2xl shadow-sm border-2 border-slate-900 text-center transition active:scale-95">
                     <span class="block text-[11px] font-semibold text-slate-500">전체</span>
@@ -117,17 +204,22 @@
                     <span id="count-expired" class="block text-xl font-black text-red-600 mt-0.5">0</span>
                 </button>
             </section>
+
+            <!-- 검색 + 빠른 바코드 스캔 버튼 -->
             <section class="space-y-2.5">
                 <div class="flex gap-2">
                     <div class="relative flex-1">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="search-input" oninput="renderInventory()" placeholder="식품명, 바코드, 수량 검색..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 shadow-sm">
+                        <input type="text" id="search-input" oninput="renderInventory()" placeholder="식품명, 바코드, 수량 검색..." 
+                            class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 shadow-sm">
                     </div>
                     <button onclick="openBarcodeScanner('quickAdd')" title="바코드 스캔으로 바로 등록" class="px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-sm shrink-0 transition">
                         <i data-lucide="scan-barcode" class="w-4 h-4 text-orange-400"></i>
                         <span>바코드</span>
                     </button>
                 </div>
+
+                <!-- 카테고리 필터 칩 -->
                 <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
                     <button onclick="setFilterCategory('전체')" class="cat-chip active px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white whitespace-nowrap transition">전체</button>
                     <button onclick="setFilterCategory('식량')" class="cat-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap transition">🍚 식량</button>
@@ -136,6 +228,8 @@
                     <button onclick="setFilterCategory('생필품/도구')" class="cat-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap transition">🔦 생필품/도구</button>
                 </div>
             </section>
+
+            <!-- 보기/정렬 컨트롤 바 (품목 묶음 보기 vs 유통기한순 vs 소진시작일순) -->
             <section class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border border-slate-200 shadow-2xs">
                 <div class="flex items-center gap-1">
                     <button onclick="setSortMode('grouped')" id="sort-btn-grouped" class="sort-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-500 text-white transition">품목 묶음</button>
@@ -146,61 +240,128 @@
                     <i data-lucide="rotate-ccw" class="w-3 h-3"></i> 샘플초기화
                 </button>
             </section>
-            <section id="inventory-list" class="space-y-3 pb-10"></section>
+
+            <!-- 비상식량/물품 카드 리스트 -->
+            <section id="inventory-list" class="space-y-3 pb-10">
+                <!-- JS로 동적 렌더링 -->
+            </section>
         </main>
+
+        <!-- ==================== 탭 2: 비상 대처 매뉴얼 & 생존 배낭 ==================== -->
         <main id="tab-manual" class="no-print hidden flex-1 px-4 pt-4 space-y-5 pb-10">
+            
+            <!-- 원터치 긴급 신고 배너 -->
             <section class="bg-red-600 text-white p-4 rounded-2xl shadow-md space-y-2.5">
                 <div class="flex items-center gap-2">
                     <i data-lucide="phone-call" class="w-5 h-5 animate-pulse"></i>
                     <h2 class="text-sm font-extrabold">긴급 재난 · 구조 신고 (원터치 연결)</h2>
                 </div>
                 <div class="grid grid-cols-3 gap-2 text-center">
-                    <a href="tel:119" class="bg-white/15 hover:bg-white/25 active:scale-95 py-2.5 rounded-xl transition block"><span class="block text-lg font-black">119</span><span class="text-[11px] text-red-100">화재 · 구조 · 구급</span></a>
-                    <a href="tel:112" class="bg-white/15 hover:bg-white/25 active:scale-95 py-2.5 rounded-xl transition block"><span class="block text-lg font-black">112</span><span class="text-[11px] text-red-100">범죄 · 치안 신고</span></a>
-                    <a href="tel:111" class="bg-white/15 hover:bg-white/25 active:scale-95 py-2.5 rounded-xl transition block"><span class="block text-lg font-black">111</span><span class="text-[11px] text-red-100">안보 · 간첩 신고</span></a>
+                    <a href="tel:119" class="bg-white/15 hover:bg-white/25 active:scale-95 py-2.5 rounded-xl transition block">
+                        <span class="block text-lg font-black">119</span>
+                        <span class="text-[11px] text-red-100">화재 · 구조 · 구급</span>
+                    </a>
+                    <a href="tel:112" class="bg-white/15 hover:bg-white/25 active:scale-95 py-2.5 rounded-xl transition block">
+                        <span class="block text-lg font-black">112</span>
+                        <span class="text-[11px] text-red-100">범죄 · 치안 신고</span>
+                    </a>
+                    <a href="tel:111" class="bg-white/15 hover:bg-white/25 active:scale-95 py-2.5 rounded-xl transition block">
+                        <span class="block text-lg font-black">111</span>
+                        <span class="text-[11px] text-red-100">안보 · 간첩 신고</span>
+                    </a>
                 </div>
             </section>
+
+            <!-- 상황별 행동 요령 아코디언 -->
             <section class="space-y-2.5">
-                <h2 class="text-sm font-extrabold text-slate-900 px-1 flex items-center gap-1.5"><i data-lucide="book-open-check" class="w-4 h-4 text-orange-500"></i><span>재난 · 비상 상황별 행동 요령</span></h2>
+                <h2 class="text-sm font-extrabold text-slate-900 px-1 flex items-center gap-1.5">
+                    <i data-lucide="book-open-check" class="w-4 h-4 text-orange-500"></i>
+                    <span>재난 · 비상 상황별 행동 요령</span>
+                </h2>
                 <div id="manual-accordion" class="space-y-2.5"></div>
             </section>
+
+            <!-- 필수 생존 배낭(Go-Bag) 체크리스트 -->
             <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
                 <div class="flex justify-between items-center border-b border-slate-100 pb-2.5">
-                    <div class="flex items-center gap-2"><i data-lucide="backpack" class="w-5 h-5 text-emerald-600"></i><h2 class="text-sm font-extrabold text-slate-900">필수 생존 배낭 (Go-Bag) 점검</h2></div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="backpack" class="w-5 h-5 text-emerald-600"></i>
+                        <h2 class="text-sm font-extrabold text-slate-900">필수 생존 배낭 (Go-Bag) 점검</h2>
+                    </div>
                     <span id="gobag-progress" class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full">0/8 완료</span>
                 </div>
                 <div id="gobag-list" class="space-y-1"></div>
             </section>
+
+            <!-- 우리집 지정 대피소 및 비상 연락망 메모 -->
             <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-                <div class="flex items-center gap-2 border-b border-slate-100 pb-2.5"><i data-lucide="map-pin" class="w-5 h-5 text-blue-600"></i><h2 class="text-sm font-extrabold text-slate-900">우리집 지정 대피소 · 비상 연락망</h2></div>
+                <div class="flex items-center gap-2 border-b border-slate-100 pb-2.5">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-blue-600"></i>
+                    <h2 class="text-sm font-extrabold text-slate-900">우리집 지정 대피소 · 비상 연락망</h2>
+                </div>
                 <div class="space-y-2.5 text-xs">
-                    <div><label class="block font-bold text-slate-700 mb-1">가장 가까운 지하 대피소 위치</label><input type="text" id="memo-shelter" placeholder="예: OO아파트 지하 2층 주차장 / OO역 지하상가" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500"></div>
-                    <div><label class="block font-bold text-slate-700 mb-1">가족 집결지 및 비상 연락처</label><textarea id="memo-contacts" rows="2" placeholder="예: 통신 두절 시 OO초등학교 운동장 집결 / 배우자: 010-0000-0000" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea></div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">가장 가까운 지하 대피소 위치</label>
+                        <input type="text" id="memo-shelter" placeholder="예: OO아파트 지하 2층 주차장 / OO역 지하상가" 
+                            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-700 mb-1">가족 집결지 및 비상 연락처</label>
+                        <textarea id="memo-contacts" rows="2" placeholder="예: 통신 두절 시 OO초등학교 운동장 집결 / 배우자: 010-0000-0000" 
+                            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500"></textarea>
+                    </div>
                     <button onclick="saveEmergencyMemo()" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl transition">메모 저장 (A4 인쇄 시 함께 출력됨)</button>
                 </div>
             </section>
         </main>
-        <button id="fab-add" onclick="openItemModal()" title="새 비상식량/물품 추가" class="no-print fixed bottom-24 right-5 sm:right-[calc(50%-205px)] w-14 h-14 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white rounded-full shadow-xl shadow-orange-500/40 flex items-center justify-center z-40 transition"><i data-lucide="plus" class="w-7 h-7"></i></button>
+
+        <!-- ==================== 우측 하단 플로팅 추가 버튼 (+) ==================== -->
+        <button id="fab-add" onclick="openItemModal()" title="새 비상식량/물품 추가" 
+            class="no-print fixed bottom-24 right-5 sm:right-[calc(50%-205px)] w-14 h-14 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white rounded-full shadow-xl shadow-orange-500/40 flex items-center justify-center z-40 transition">
+            <i data-lucide="plus" class="w-7 h-7"></i>
+        </button>
+
+        <!-- ==================== 하단 내비게이션 바 (GitHub Pages 깔끔 2등분 배치) ==================== -->
         <nav class="no-print fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 grid grid-cols-2 items-center z-40 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
-            <button id="nav-btn-inventory" onclick="switchTab('inventory')" class="flex flex-col items-center justify-center gap-1 py-1 text-orange-600 font-bold transition"><i data-lucide="package-check" class="w-5 h-5"></i><span class="text-xs">식량·물품 관리</span></button>
-            <button id="nav-btn-manual" onclick="switchTab('manual')" class="flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-700 font-medium transition"><i data-lucide="book-alert" class="w-5 h-5"></i><span class="text-xs">비상 대처 매뉴얼</span></button>
+            <button id="nav-btn-inventory" onclick="switchTab('inventory')" class="flex flex-col items-center justify-center gap-1 py-1 text-orange-600 font-bold transition">
+                <i data-lucide="package-check" class="w-5 h-5"></i>
+                <span class="text-xs">식량·물품 관리</span>
+            </button>
+            <button id="nav-btn-manual" onclick="switchTab('manual')" class="flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-700 font-medium transition">
+                <i data-lucide="book-alert" class="w-5 h-5"></i>
+                <span class="text-xs">비상 대처 매뉴얼</span>
+            </button>
         </nav>
     </div>
+
+    <!-- ==================== 모달 1: 물품 추가 / 수정 / 다른 유통기한 추가 모달 ==================== -->
     <div id="item-modal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-end sm:items-center justify-center z-50 p-0 sm:p-4">
         <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 shadow-2xl space-y-3.5 max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center border-b border-slate-100 pb-3">
-                <div><h3 id="modal-title" class="text-lg font-extrabold text-slate-900">비상식량/물품 추가</h3><p id="modal-subtitle" class="text-[11px] text-orange-600 font-semibold hidden">동일 제품의 다른 유통기한 항목을 추가합니다</p></div>
-                <button onclick="closeItemModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200"><i data-lucide="x" class="w-5 h-5"></i></button>
+                <div>
+                    <h3 id="modal-title" class="text-lg font-extrabold text-slate-900">비상식량/물품 추가</h3>
+                    <p id="modal-subtitle" class="text-[11px] text-orange-600 font-semibold hidden">동일 제품의 다른 유통기한 항목을 추가합니다</p>
+                </div>
+                <button onclick="closeItemModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500 hover:bg-slate-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
+
             <form id="item-form" onsubmit="handleSaveItem(event)" class="space-y-3">
                 <input type="hidden" id="item-id">
+                
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">바코드 번호 <span class="text-slate-400 font-normal">(선택 · 스캔 시 자동입력)</span></label>
                     <div class="flex gap-2">
-                        <input type="text" id="item-barcode" placeholder="예: 8801056000011" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
-                        <button type="button" onclick="openBarcodeScanner('fillModal')" class="px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0 transition"><i data-lucide="scan-barcode" class="w-4 h-4 text-orange-400"></i><span>스캔</span></button>
+                        <input type="text" id="item-barcode" placeholder="예: 8801056000011" 
+                            class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        <button type="button" onclick="openBarcodeScanner('fillModal')" class="px-3.5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+                            <i data-lucide="scan-barcode" class="w-4 h-4 text-orange-400"></i>
+                            <span>스캔</span>
+                        </button>
                     </div>
                 </div>
+
                 <div>
                     <label class="block text-xs font-bold text-slate-700 mb-1">구분 (카테고리)</label>
                     <select id="item-category" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-orange-500">
@@ -210,114 +371,1587 @@
                         <option value="생필품/도구">🔦 생필품/도구 (건전지, 손전등, 부탄가스 등)</option>
                     </select>
                 </div>
-                <div><label class="block text-xs font-bold text-slate-700 mb-1">식품명 / 물품명 <span class="text-red-500">*</span></label><input type="text" id="item-name" required placeholder="예: 참치캔 (150g), 생수 (2L)" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></div>
-                <div><label class="block text-xs font-bold text-slate-700 mb-1">단위 / 갯수 <span class="text-red-500">*</span></label><input type="text" id="item-quantity" required placeholder="예: 12캔, 6병 (1묶음), 2박스" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div><label class="block text-xs font-bold text-slate-700 mb-1">유통기한 <span class="text-red-500">*</span></label><input type="date" id="item-expiry" required onchange="applyConsumeOffset(currentConsumeOffsetDays)" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></div>
-                    <div><label class="block text-xs font-bold text-slate-700 mb-1">소진시작일</label><input type="date" id="item-consume" class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500"></div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">식품명 / 물품명 <span class="text-red-500">*</span></label>
+                    <input type="text" id="item-name" required placeholder="예: 참치캔 (150g), 생수 (2L)" 
+                        class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
                 </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">단위 / 갯수 <span class="text-red-500">*</span></label>
+                    <input type="text" id="item-quantity" required placeholder="예: 12캔, 6병 (1묶음), 2박스" 
+                        class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">유통기한 <span class="text-red-500">*</span></label>
+                        <input type="date" id="item-expiry" required onchange="applyConsumeOffset(currentConsumeOffsetDays)"
+                            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">소진시작일</label>
+                        <input type="date" id="item-consume"
+                            class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    </div>
+                </div>
+
+                <!-- 소진시작일 빠른 선택 프리셋 버튼 (90일 / 60일 기본 / 30일 전) -->
                 <div class="bg-orange-50/70 p-2.5 rounded-xl border border-orange-100 space-y-1.5">
-                    <div class="flex items-center justify-between"><span class="text-[11px] font-bold text-orange-800">소진시작일 자동 계산 기준</span><span class="text-[10px] text-orange-600">기본: 유통기한 60일 전</span></div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-orange-800">소진시작일 자동 계산 기준</span>
+                        <span class="text-[10px] text-orange-600">기본: 유통기한 60일 전</span>
+                    </div>
                     <div class="grid grid-cols-3 gap-1.5">
                         <button type="button" onclick="applyConsumeOffset(90)" id="preset-btn-90" class="consume-preset-btn py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 transition">90일 전</button>
                         <button type="button" onclick="applyConsumeOffset(60)" id="preset-btn-60" class="consume-preset-btn py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white border border-orange-500 transition">60일 전 (기본)</button>
                         <button type="button" onclick="applyConsumeOffset(30)" id="preset-btn-30" class="consume-preset-btn py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 transition">30일 전</button>
                     </div>
                 </div>
-                <div class="pt-1 flex gap-2"><button type="button" onclick="closeItemModal()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition">취소</button><button type="submit" class="flex-1 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl text-sm shadow-md shadow-orange-500/25 transition">저장하기</button></div>
+
+                <div class="pt-1 flex gap-2">
+                    <button type="button" onclick="closeItemModal()" class="flex-1 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-sm transition">취소</button>
+                    <button type="submit" class="flex-1 py-3 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl text-sm shadow-md shadow-orange-500/25 transition">저장하기</button>
+                </div>
             </form>
         </div>
     </div>
+
+    <!-- ==================== 모달 2: 바코드 스캐너 & 샘플 테스트 모달 ==================== -->
     <div id="barcode-modal" class="no-print fixed inset-0 bg-slate-900/80 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
         <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3"><div class="flex items-center gap-2"><i data-lucide="scan-barcode" class="w-5 h-5 text-orange-500"></i><h3 class="text-base font-extrabold text-slate-900">바코드 스캔 및 상품 인식</h3></div><button onclick="closeBarcodeScanner()" class="p-1.5 rounded-full bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-            <div class="relative bg-slate-950 rounded-2xl overflow-hidden min-h-[200px] flex flex-col items-center justify-center text-white"><div id="qr-reader" class="w-full"></div><div id="scanner-placeholder" class="p-5 text-center space-y-2"><i data-lucide="camera" class="w-8 h-8 text-slate-400 mx-auto"></i><p id="scanner-status-text" class="text-xs text-slate-300">카메라를 준비하고 있습니다...</p></div></div>
-            <div class="space-y-1.5"><label class="block text-xs font-bold text-slate-700">바코드 번호 직접 입력 조회</label><div class="flex gap-2"><input type="text" id="manual-barcode-input" placeholder="바코드 숫자 입력 (예: 8801056000011)" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-orange-500"><button type="button" onclick="handleBarcodeDetected(document.getElementById('manual-barcode-input').value.trim())" class="px-4 py-2.5 bg-slate-900 text-white text-xs font-bold rounded-xl">조회</button></div></div>
-            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2"><p class="text-[11px] font-bold text-slate-600 flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5 text-orange-500"></i>샘플 바코드 원터치 테스트</p><div class="grid grid-cols-2 gap-1.5 text-xs"><button type="button" onclick="handleBarcodeDetected('8801056000011')" class="p-2 bg-white hover:bg-orange-50 border border-slate-200 rounded-xl text-left transition"><span class="block font-bold text-slate-800">💧 삼다수 2L</span><span class="text-[10px] text-slate-400">8801056000011</span></button><button type="button" onclick="handleBarcodeDetected('8801043014830')" class="p-2 bg-white hover:bg-orange-50 border border-slate-200 rounded-xl text-left transition"><span class="block font-bold text-slate-800">🍜 농심 신라면</span><span class="text-[10px] text-slate-400">8801043014830</span></button><button type="button" onclick="handleBarcodeDetected('8801047121015')" class="p-2 bg-white hover:bg-orange-50 border border-slate-200 rounded-xl text-left transition"><span class="block font-bold text-slate-800">🥫 동원 참치캔</span><span class="text-[10px] text-slate-400">8801047121015</span></button><button type="button" onclick="handleBarcodeDetected('8801007052113')" class="p-2 bg-white hover:bg-orange-50 border border-slate-200 rounded-xl text-left transition"><span class="block font-bold text-slate-800">🍚 CJ 햇반 210g</span><span class="text-[10px] text-slate-400">8801007052113</span></button></div></div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="scan-barcode" class="w-5 h-5 text-orange-500"></i>
+                    <h3 class="text-base font-extrabold text-slate-900">바코드 스캔 및 상품 인식</h3>
+                </div>
+                <button onclick="closeBarcodeScanner()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="relative bg-slate-950 rounded-2xl overflow-hidden min-h-[200px] flex flex-col items-center justify-center text-white">
+                <div id="qr-reader" class="w-full"></div>
+                <div id="scanner-placeholder" class="p-5 text-center space-y-2">
+                    <i data-lucide="camera" class="w-8 h-8 text-slate-400 mx-auto"></i>
+                    <p id="scanner-status-text" class="text-xs text-slate-300">카메라를 준비하고 있습니다...</p>
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-slate-700">바코드 번호 직접 입력 조회</label>
+                <div class="flex gap-2">
+                    <input type="text" id="manual-barcode-input" placeholder="바코드 숫자 입력 (예: 8801056000011)" class="flex-1 p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-orange-500">
+                    <button type="button" onclick="handleBarcodeDetected(document.getElementById('manual-barcode-input').value.trim())" class="px-4 py-2.5 bg-slate-900 text-white text-xs font-bold rounded-xl">조회</button>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 space-y-2">
+                <p class="text-[11px] font-bold text-slate-600 flex items-center gap-1">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-orange-500"></i>
+                    샘플 바코드 원터치 테스트
+                </p>
+                <div class="grid grid-cols-2 gap-1.5 text-xs">
+                    <button type="button" onclick="handleBarcodeDetected('8801056000011')" class="p-2 bg-white hover:bg-orange-50 border border-slate-200 rounded-xl text-left transition">
+                        <span class="block font-bold text-slate-800">💧 삼다수 2L</span>
+                        <span class="text-[10px] text-slate-400">8801056000011</span>
+                    </button>
+                    <button type="button" onclick="handleBarcodeDetected('8801043014830')" class="p-2 bg-white hover:bg-orange-50 border border-slate-200 rounded-xl text-left transition">
+                        <span class="block font-bold text-slate-800">🍜 농심 신라면</span>
+                        <span class="text-[10px] text-slate-400">8801043014830</span>
+                    </button>
+                    <button type="button" onclick="handleBarcodeDetected('8801047121015')" class="p-2 bg-white hover:bg-orange-50 border border-slate-200 rounded-xl text-left transition">
+                        <span class="block font-bold text-slate-800">🥫 동원 참치캔</span>
+                        <span class="text-[10px] text-slate-400">8801047121015</span>
+                    </button>
+                    <button type="button" onclick="handleBarcodeDetected('8801007052113')" class="p-2 bg-white hover:bg-orange-50 border border-slate-200 rounded-xl text-left transition">
+                        <span class="block font-bold text-slate-800">🍚 CJ 햇반 210g</span>
+                        <span class="text-[10px] text-slate-400">8801007052113</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </div>
+
+    <!-- ==================== 모달 3: 유통기한 & 소진시작일 푸시 알림 센터 ==================== -->
     <div id="notif-modal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
         <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4 max-h-[88vh] flex flex-col">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3"><div class="flex items-center gap-2"><i data-lucide="bell-ring" class="w-5 h-5 text-amber-500"></i><h3 class="text-base font-extrabold text-slate-900">유통기한 · 소진시작일 알림</h3></div><button onclick="closeNotificationModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-            <div class="bg-slate-900 text-white p-3.5 rounded-2xl space-y-2.5"><div class="flex items-center justify-between"><div><p class="text-xs font-bold">스마트폰 푸시 알림 상태</p><p id="push-permission-status" class="text-[11px] text-slate-400 mt-0.5">확인 중...</p></div><button onclick="requestPushPermission()" id="btn-enable-push" class="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl transition">알림 켜기</button></div><div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-800 text-[11px]"><label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="notif-opt-consume" onchange="saveNotifSettings()" checked class="rounded text-orange-500"><span>소진시작일 도래 시</span></label><label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="notif-opt-30" onchange="saveNotifSettings()" checked class="rounded text-orange-500"><span>만료 30일 전</span></label><label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="notif-opt-7" onchange="saveNotifSettings()" checked class="rounded text-orange-500"><span>만료 7일 전</span></label><label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="notif-opt-0" onchange="saveNotifSettings()" checked class="rounded text-orange-500"><span>만료 당일 및 경과</span></label></div><button onclick="sendTestPushNotification()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold rounded-xl border border-slate-700 transition flex items-center justify-center gap-1.5"><i data-lucide="send" class="w-3.5 h-3.5"></i><span>테스트 푸시 알림 보내기</span></button></div>
-            <div class="flex-1 overflow-y-auto space-y-2"><p class="text-xs font-bold text-slate-700 px-1">선입선출(소진) 및 교체 대상 목록</p><div id="notif-items-list" class="space-y-2"></div></div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="bell-ring" class="w-5 h-5 text-amber-500"></i>
+                    <h3 class="text-base font-extrabold text-slate-900">유통기한 · 소진시작일 알림</h3>
+                </div>
+                <button onclick="closeNotificationModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="bg-slate-900 text-white p-3.5 rounded-2xl space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-bold">스마트폰 푸시 알림 상태</p>
+                        <p id="push-permission-status" class="text-[11px] text-slate-400 mt-0.5">확인 중...</p>
+                    </div>
+                    <button onclick="requestPushPermission()" id="btn-enable-push" class="px-3 py-1.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl transition">알림 켜기</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5 pt-1 border-t border-slate-800 text-[11px]">
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" id="notif-opt-consume" onchange="saveNotifSettings()" checked class="rounded text-orange-500">
+                        <span>소진시작일 도래 시</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" id="notif-opt-30" onchange="saveNotifSettings()" checked class="rounded text-orange-500">
+                        <span>만료 30일 전</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" id="notif-opt-7" onchange="saveNotifSettings()" checked class="rounded text-orange-500">
+                        <span>만료 7일 전</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="checkbox" id="notif-opt-0" onchange="saveNotifSettings()" checked class="rounded text-orange-500">
+                        <span>만료 당일 및 경과</span>
+                    </label>
+                </div>
+
+                <button onclick="sendTestPushNotification()" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold rounded-xl border border-slate-700 transition flex items-center justify-center gap-1.5">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    <span>테스트 푸시 알림 보내기</span>
+                </button>
+            </div>
+
+            <div class="flex-1 overflow-y-auto space-y-2">
+                <p class="text-xs font-bold text-slate-700 px-1">선입선출(소진) 및 교체 대상 목록</p>
+                <div id="notif-items-list" class="space-y-2"></div>
+            </div>
         </div>
     </div>
+
+    <!-- ==================== 모달 4: 가족 간 데이터 백업 / 복원 / 공유 ==================== -->
     <div id="share-modal" class="no-print fixed inset-0 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
         <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3"><div class="flex items-center gap-2"><i data-lucide="users" class="w-5 h-5 text-emerald-600"></i><h3 class="text-base font-extrabold text-slate-900">가족 데이터 공유 · 백업 · 복원</h3></div><button onclick="closeShareBackupModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2.5"><h4 class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5"><i data-lucide="share-2" class="w-4 h-4 text-emerald-600"></i>가족에게 현재 식량 현황 공유하기</h4><p class="text-[11px] text-emerald-800 leading-relaxed">가족 단톡방에 체크리스트 텍스트를 보내거나, 백업 파일을 전달해 가족 폰에서도 똑같이 불러올 수 있습니다.</p><div class="grid grid-cols-2 gap-2"><button onclick="shareTextChecklist()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-xs transition"><i data-lucide="message-square-share" class="w-4 h-4"></i><span>현황 텍스트 공유</span></button><button onclick="shareBackupFile()" class="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-xs transition"><i data-lucide="file-up" class="w-4 h-4 text-orange-400"></i><span>백업 파일 전송</span></button></div></div>
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5"><h4 class="text-xs font-extrabold text-slate-800">내 기기에 백업 파일 저장</h4><div class="grid grid-cols-2 gap-2"><button onclick="downloadBackupJSON()" class="py-2.5 px-3 bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition"><i data-lucide="download" class="w-4 h-4 text-blue-600"></i><span>백업 저장 (.json)</span></button><button onclick="exportCSV()" class="py-2.5 px-3 bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition"><i data-lucide="sheet" class="w-4 h-4 text-emerald-600"></i><span>엑셀 저장 (.csv)</span></button></div></div>
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5"><h4 class="text-xs font-extrabold text-slate-800">가족이 보낸 백업 파일(.json) 불러오기</h4><div class="flex items-center gap-3 text-xs"><label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="restore-mode" value="merge" checked class="text-orange-500"><span class="font-semibold text-slate-700">기존 목록에 합치기(병합)</span></label><label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="restore-mode" value="overwrite" class="text-orange-500"><span class="font-semibold text-slate-700">전체 덮어쓰기</span></label></div><label class="w-full py-2.5 px-4 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer transition shadow-sm"><i data-lucide="folder-open" class="w-4 h-4"></i><span>백업 파일(.json) 선택하여 복원</span><input type="file" id="restore-file-input" accept=".json,application/json" onchange="handleRestoreFile(event)" class="hidden"></label></div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="users" class="w-5 h-5 text-emerald-600"></i>
+                    <h3 class="text-base font-extrabold text-slate-900">가족 데이터 공유 · 백업 · 복원</h3>
+                </div>
+                <button onclick="closeShareBackupModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-3.5 space-y-2.5">
+                <h4 class="text-xs font-extrabold text-emerald-900 flex items-center gap-1.5">
+                    <i data-lucide="share-2" class="w-4 h-4 text-emerald-600"></i>
+                    가족에게 현재 식량 현황 공유하기
+                </h4>
+                <p class="text-[11px] text-emerald-800 leading-relaxed">가족 단톡방에 체크리스트 텍스트를 보내거나, 백업 파일을 전달해 가족 폰에서도 똑같이 불러올 수 있습니다.</p>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="shareTextChecklist()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-xs transition">
+                        <i data-lucide="message-square-share" class="w-4 h-4"></i>
+                        <span>현황 텍스트 공유</span>
+                    </button>
+                    <button onclick="shareBackupFile()" class="py-2.5 px-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-xs transition">
+                        <i data-lucide="file-up" class="w-4 h-4 text-orange-400"></i>
+                        <span>백업 파일 전송</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+                <h4 class="text-xs font-extrabold text-slate-800">내 기기에 백업 파일 저장</h4>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="downloadBackupJSON()" class="py-2.5 px-3 bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="download" class="w-4 h-4 text-blue-600"></i>
+                        <span>백업 저장 (.json)</span>
+                    </button>
+                    <button onclick="exportCSV()" class="py-2.5 px-3 bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="sheet" class="w-4 h-4 text-emerald-600"></i>
+                        <span>엑셀 저장 (.csv)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 space-y-2.5">
+                <h4 class="text-xs font-extrabold text-slate-800">가족이 보낸 백업 파일(.json) 불러오기</h4>
+                <div class="flex items-center gap-3 text-xs">
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="restore-mode" value="merge" checked class="text-orange-500">
+                        <span class="font-semibold text-slate-700">기존 목록에 합치기(병합)</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="restore-mode" value="overwrite" class="text-orange-500">
+                        <span class="font-semibold text-slate-700">전체 덮어쓰기</span>
+                    </label>
+                </div>
+                <label class="w-full py-2.5 px-4 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-2 cursor-pointer transition shadow-sm">
+                    <i data-lucide="folder-open" class="w-4 h-4"></i>
+                    <span>백업 파일(.json) 선택하여 복원</span>
+                    <input type="file" id="restore-file-input" accept=".json,application/json" onchange="handleRestoreFile(event)" class="hidden">
+                </label>
+            </div>
         </div>
     </div>
+
+    <!-- ==================== 모달 5: A4 세로 인쇄 & PDF 저장 모달 ==================== -->
     <div id="print-modal" class="no-print fixed inset-0 bg-slate-900/70 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
         <div class="bg-white w-full max-w-lg rounded-3xl p-5 shadow-2xl flex flex-col max-h-[86vh]">
-            <div class="flex justify-between items-center border-b border-slate-100 pb-3"><div class="flex items-center gap-2"><i data-lucide="printer" class="w-5 h-5 text-orange-500"></i><h3 class="text-base font-extrabold text-slate-900">A4 세로 체크표 출력 및 PDF 저장</h3></div><button onclick="closePrintModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="printer" class="w-5 h-5 text-orange-500"></i>
+                    <h3 class="text-base font-extrabold text-slate-900">A4 세로 체크표 출력 및 PDF 저장</h3>
+                </div>
+                <button onclick="closePrintModal()" class="p-1.5 rounded-full bg-slate-100 text-slate-500">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
             <div class="overflow-y-auto my-3 p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2.5">
                 <p class="font-bold text-slate-800">📋 A4 세로 자동맞춤 미리보기 (총 <span id="preview-count">0</span>개 품목 · 동일품목 묶음 반영)</p>
-                <div class="overflow-x-auto"><table class="w-full border-collapse bg-white text-[11px] table-fixed"><thead><tr class="bg-slate-100 text-slate-700"><th class="border border-slate-300 p-1.5 w-[14%]">구분</th><th class="border border-slate-300 p-1.5 w-[27%]">식품명</th><th class="border border-slate-300 p-1.5 w-[21%]">단위/갯수</th><th class="border border-slate-300 p-1.5 w-[16%]">유통기한</th><th class="border border-slate-300 p-1.5 w-[15%]">소진시작</th><th class="border border-slate-300 p-1.5 w-[7%] text-center">확인</th></tr></thead><tbody id="preview-table-body"></tbody></table></div>
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse bg-white text-[11px] table-fixed">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700">
+                                <th class="border border-slate-300 p-1.5 w-[14%]">구분</th>
+                                <th class="border border-slate-300 p-1.5 w-[27%]">식품명</th>
+                                <th class="border border-slate-300 p-1.5 w-[21%]">단위/갯수</th>
+                                <th class="border border-slate-300 p-1.5 w-[16%]">유통기한</th>
+                                <th class="border border-slate-300 p-1.5 w-[15%]">소진시작</th>
+                                <th class="border border-slate-300 p-1.5 w-[7%] text-center">확인</th>
+                            </tr>
+                        </thead>
+                        <tbody id="preview-table-body"></tbody>
+                    </table>
+                </div>
+
+                <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-2.5 text-[11px] text-blue-900 leading-relaxed flex items-start gap-2">
+                    <i data-lucide="file-check-2" class="w-4 h-4 text-blue-600 shrink-0 mt-0.5"></i>
+                    <div>
+                        <p class="font-bold">A4 세로 규격(210×297mm) 여백 및 자동 줄바꿈 적용</p>
+                        <p class="text-blue-800 mt-0.5">글자 잘림 없이 A4 세로 한 페이지 너비에 자동 맞춤되며, 동일 품목의 여러 유통기한은 한 칸 안에 줄바꿈되어 출력됩니다.</p>
+                    </div>
+                </div>
             </div>
-            <div class="space-y-2 pt-1"><div class="grid grid-cols-2 gap-2"><button onclick="executePrint()" class="py-3 px-3 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition"><i data-lucide="printer" class="w-4 h-4 text-orange-400"></i><span>와이파이 프린터 출력</span></button><button id="btn-save-pdf" onclick="saveAsPDF()" class="py-3 px-3 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/25 transition"><i data-lucide="file-down" class="w-4 h-4 text-white"></i><span>A4 세로 PDF 저장</span></button></div><button onclick="closePrintModal()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-xl text-xs transition">닫기</button></div>
+
+            <div class="space-y-2 pt-1">
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="executePrint()" class="py-3 px-3 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition">
+                        <i data-lucide="printer" class="w-4 h-4 text-orange-400"></i>
+                        <span>와이파이 프린터 출력</span>
+                    </button>
+                    <button id="btn-save-pdf" onclick="saveAsPDF()" class="py-3 px-3 bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/25 transition">
+                        <i data-lucide="file-down" class="w-4 h-4 text-white"></i>
+                        <span>A4 세로 PDF 저장</span>
+                    </button>
+                </div>
+                <button onclick="closePrintModal()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold rounded-xl text-xs transition">닫기</button>
+            </div>
         </div>
     </div>
-    <div id="toast" class="no-print fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i><span id="toast-msg">저장되었습니다.</span></div>
-    <div id="confirm-modal" class="no-print fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4"><div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-xl text-center space-y-4"><div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto"><i data-lucide="alert-triangle" class="w-6 h-6"></i></div><div><h4 id="confirm-title" class="text-base font-extrabold text-slate-900">확인</h4><p id="confirm-desc" class="text-xs text-slate-500 mt-1">진행하시겠습니까?</p></div><div class="flex gap-2"><button onclick="closeConfirmModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-700 font-bold rounded-xl text-xs">취소</button><button id="confirm-ok-btn" class="flex-1 py-2.5 bg-red-600 text-white font-bold rounded-xl text-xs">확인</button></div></div></div>
+
+    <!-- ==================== 커스텀 토스트 메시지 & 확인 다이얼로그 ==================== -->
+    <div id="toast" class="no-print fixed top-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-4 py-2.5 rounded-full text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50 flex items-center gap-2">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+        <span id="toast-msg">저장되었습니다.</span>
+    </div>
+
+    <div id="confirm-modal" class="no-print fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white w-full max-w-xs rounded-2xl p-5 shadow-xl text-center space-y-4">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
+                <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h4 id="confirm-title" class="text-base font-extrabold text-slate-900">확인</h4>
+                <p id="confirm-desc" class="text-xs text-slate-500 mt-1">진행하시겠습니까?</p>
+            </div>
+            <div class="flex gap-2">
+                <button onclick="closeConfirmModal()" class="flex-1 py-2.5 bg-slate-100 text-slate-700 font-bold rounded-xl text-xs">취소</button>
+                <button id="confirm-ok-btn" class="flex-1 py-2.5 bg-red-600 text-white font-bold rounded-xl text-xs">확인</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JavaScript 로직 ==================== -->
     <script>
-        const STORAGE_KEY = 'safestock_items_v2', GOBAG_KEY = 'safestock_gobag_v1', MEMO_KEY = 'safestock_memo_v1', BARCODE_DICT_KEY = 'safestock_barcode_dict_v1', NOTIF_SETTINGS_KEY = 'safestock_notif_settings_v1';
-        let items = [], currentStatusFilter = 'all', currentCategoryFilter = '전체', currentSortMode = 'grouped', currentConsumeOffsetDays = 60, barcodeScanMode = 'fillModal', html5QrCodeInstance = null;
-        const DEFAULT_BARCODE_DICT = { '8801056000011': { name: '제주 삼다수 (2L)', category: '식수/음료', unit: '6병 (1묶음)' }, '8801043014830': { name: '농심 신라면 멀티팩', category: '식량', unit: '1묶음 (5봉)' }, '8801047121015': { name: '동원 살코기 참치 (150g)', category: '식량', unit: '4캔' }, '8801007052113': { name: 'CJ 햇반 백미 (210g)', category: '식량', unit: '12개 (1박스)' }, '8801062638956': { name: '롯데 초코파이 정', category: '식량', unit: '1상자 (12입)' }, '8801117691202': { name: '오리온 초코바 에너지바', category: '식량', unit: '1박스' } };
-        function addDaysToDateStr(baseDateStr, daysOffset) { const d = baseDateStr ? new Date(baseDateStr) : new Date(); d.setDate(d.getDate() + daysOffset); return d.toISOString().split('T')[0]; }
-        function getDefaultSampleData() { const todayStr = new Date().toISOString().split('T')[0]; const makeItem = (id, category, name, quantity, expOffsetDays, barcode = '') => { const exp = addDaysToDateStr(todayStr, expOffsetDays); return { id, category, name, quantity, expiryDate: exp, consumeStartDate: addDaysToDateStr(exp, -60), barcode }; }; return [ makeItem(1, '식수/음료', '제주 삼다수 (2L)', '6병 (1묶음)', 45, '8801056000011'), makeItem(2, '식수/음료', '제주 삼다수 (2L)', '12병 (2묶음)', 220, '8801056000011'), makeItem(3, '식량', '동원 살코기 참치 (150g)', '10캔', 420, '8801047121015'), makeItem(4, '식량', '농심 신라면 멀티팩', '2묶음 (10봉)', 22, '8801043014830'), makeItem(5, '식량', 'CJ 햇반 백미 (210g)', '12개 (1박스)', 110, '8801007052113'), makeItem(6, '구급약품', '종합감기약 & 해열진통제', '2통', -10, ''), makeItem(7, '생필품/도구', '휴대용 부탄가스', '4개 (1팩)', 700, '') ]; }
-        const MANUAL_DATA = [ { id: 'war', icon: 'siren', color: 'text-red-600 bg-red-50', title: '전쟁 · 공습 · 민방위 경보 시', summary: '경보 발령 즉시 지하 대피소로 신속 이동', steps: [ '공습경보 사이렌(1분간 파상음)이 울리면 즉시 하던 일을 멈추고 가까운 지하 대피소(지하철역, 지하주차장 등)로 대피합니다.', '대피 전 가스밸브를 잠그고 전열기구 코드를 뽑습니다.', '화생방 공격 징후 시 방독면을 착용하거나 물수건으로 코와 입을 막고 고지대 및 건물 상층부 실내로 대피해 창문 틈을 테이프로 밀폐합니다.', '유언비어에 흔들리지 말고 KBS 라디오(FM 97.3MHz) 등 공식 재난방송을 청취합니다.' ] }, { id: 'earthquake', icon: 'activity', color: 'text-amber-600 bg-amber-50', title: '지진 발생 시 행동 요령', summary: '탁자 아래로 들어가 머리를 보호하고 진동 멈춘 후 대피', steps: [ '강한 흔들림(약 1~2분) 동안 튼튼한 탁자 아래로 들어가 탁자 다리를 꼭 잡고 머리와 몸을 보호합니다.', '흔들림이 멈추면 가스와 전기를 차단하고, 출입문을 열어 퇴로를 확보합니다.', '엘리베이터는 절대 이용하지 말고 계단을 통해 운동장이나 공원 등 넓은 야외 공간으로 대피합니다.', '건물 외벽의 유리창이나 간판 낙하물에 주의하며 가방이나 손으로 머리를 보호합니다.' ] }, { id: 'typhoon', icon: 'cloud-rain-wind', color: 'text-blue-600 bg-blue-50', title: '태풍 · 집중호우 · 침수 시', summary: '저지대·하천변 접근 금지 및 외출 자제', steps: [ '창문과 출입문을 단단히 잠그고, 노후 창문은 창틀과 유리 사이를 테이프로 고정해 흔들림을 줄입니다.', '하천변, 해안가, 지하차도, 반지하 주택 등 침수 위험 지역에서는 즉시 높은 곳으로 대피합니다.', '강풍으로 쓰러진 전신주나 가로등에 절대 가까이 가지 말고 119 또는 한전(123)에 신고합니다.', '단수에 대비해 욕조나 큰 통에 미리 생활용수를 받아둡니다.' ] }, { id: 'blackout', icon: 'zap-off', color: 'text-purple-600 bg-purple-50', title: '대규모 정전 · 단수 · 통신두절 시', summary: '냉장고 개폐 최소화 및 비상식량 선입선출', steps: [ '정전 시 과전류 피해를 막기 위해 주요 가전제품의 전원 플러그를 뽑아두고 손전등이나 랜턴을 사용합니다.', '냉장고 문을 최대한 열지 않으면 냉기가 약 4~6시간 유지됩니다. 상하기 쉬운 냉장 식품부터 먼저 조리해 섭취합니다.', '식수는 성인 1인당 하루 최소 2L(음용 및 최소 취사용) 기준으로 배분하여 아껴 마십니다.', '휴대전화 배터리를 절약하기 위해 저전력 모드를 켜고 불필요한 앱을 종료합니다.' ] } ];
-        const GOBAG_ITEMS = [ '생수 (500ml x 3~4병) 및 고열량 비상식량 (초코바, 통조림)', '구급함 (소독약, 붕대, 밴드, 지사제, 진통제, 개인 상비약)', '손전등(헤드랜턴) 및 여분 건전지', '휴대용 라디오 (건전지식 또는 자가발전식)', '보조배터리 (완충 상태 유지) 및 충전 케이블', '신분증 사본, 현금 (소액권 위주), 비상연락처 수첩', '보온포(은박 담요), 우비, 여벌 속옷 및 양말', '호루라기, 다용도 칼(맥가이버칼), 면장갑, 마스크' ];
-        window.onload = function() { if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(()=>{}); loadItems(); renderInventory(); renderManual(); renderGoBag(); loadEmergencyMemo(); updateNotificationBadge(); lucide.createIcons(); };
-        function loadItems() { try { const raw = localStorage.getItem(STORAGE_KEY); items = raw ? JSON.parse(raw) : getDefaultSampleData(); if(!raw) saveItems(); } catch (e) { items = getDefaultSampleData(); } }
-        function saveItems() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); updateNotificationBadge(); } catch (e) {} }
-        function getExpiryStatus(expiryDateStr, consumeStartDateStr) { if (!expiryDateStr) return { status: 'safe', diffDays: 999, consumeDiffDays: 999, isConsumeStarted: false, label: '기한없음', badgeClass: 'bg-slate-100 text-slate-600' }; const today = new Date(); today.setHours(0, 0, 0, 0); const exp = new Date(expiryDateStr); exp.setHours(0, 0, 0, 0); const diffDays = Math.ceil((exp - today) / 86400000); let isConsumeStarted = false, consumeDiffDays = 999; if (consumeStartDateStr) { const con = new Date(consumeStartDateStr); con.setHours(0, 0, 0, 0); consumeDiffDays = Math.ceil((con - today) / 86400000); if (today >= con) isConsumeStarted = true; } if (diffDays < 0) return { status: 'expired', diffDays, consumeDiffDays, isConsumeStarted, label: '만료 (' + Math.abs(diffDays) + '일 지남)', badgeClass: 'bg-red-100 text-red-700 border border-red-200' }; if (diffDays === 0) return { status: 'warning', diffDays: 0, consumeDiffDays, isConsumeStarted: true, label: '오늘 만료 (D-Day)', badgeClass: 'bg-red-500 text-white' }; if (diffDays <= 30) return { status: 'warning', diffDays, consumeDiffDays, isConsumeStarted: true, label: '임박 (D-' + diffDays + ')', badgeClass: 'bg-amber-100 text-amber-800 border border-amber-300' }; if (isConsumeStarted) return { status: 'warning', diffDays, consumeDiffDays, isConsumeStarted: true, label: '소진권장 (D-' + diffDays + ')', badgeClass: 'bg-orange-100 text-orange-800 border border-orange-300' }; return { status: 'safe', diffDays, consumeDiffDays, isConsumeStarted: false, label: '여유 (D-' + diffDays + ')', badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200' }; }
-        function setSortMode(mode) { currentSortMode = mode; ['grouped', 'expiry', 'consume'].forEach(m => { const btn = document.getElementById('sort-btn-' + m); if (btn) btn.className = m === mode ? 'sort-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-500 text-white transition' : 'sort-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition'; }); renderInventory(); }
-        function groupItemsByProduct(itemList) { const groupMap = new Map(); itemList.forEach(item => { const key = item.category + '||' + item.name.trim(); if (!groupMap.has(key)) groupMap.set(key, { key, category: item.category, name: item.name.trim(), batches: [] }); groupMap.get(key).batches.push(item); }); const groups = Array.from(groupMap.values()); groups.forEach(g => { g.batches.sort((a, b) => a.statusInfo.diffDays - b.statusInfo.diffDays); g.earliestDiffDays = g.batches[0].statusInfo.diffDays; g.primaryStatus = g.batches[0].statusInfo; }); groups.sort((a, b) => a.earliestDiffDays - b.earliestDiffDays); return groups; }
-        function renderInventory() { const searchQuery = document.getElementById('search-input').value.trim().toLowerCase(), listEl = document.getElementById('inventory-list'); let countAll = items.length, countSafe = 0, countWarning = 0, countExpired = 0; const enrichedItems = items.map(item => { const info = getExpiryStatus(item.expiryDate, item.consumeStartDate); if (info.status === 'safe') countSafe++; else if (info.status === 'warning') countWarning++; else if (info.status === 'expired') countExpired++; return { ...item, statusInfo: info }; }); document.getElementById('count-all').textContent = countAll; document.getElementById('count-safe').textContent = countSafe; document.getElementById('count-warning').textContent = countWarning; document.getElementById('count-expired').textContent = countExpired; const filtered = enrichedItems.filter(item => (currentStatusFilter === 'all' || item.statusInfo.status === currentStatusFilter) && (currentCategoryFilter === '전체' || item.category === currentCategoryFilter) && (item.name.toLowerCase().includes(searchQuery) || item.category.toLowerCase().includes(searchQuery) || item.quantity.toLowerCase().includes(searchQuery) || (item.barcode && item.barcode.includes(searchQuery)))); if (filtered.length === 0) { listEl.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center border border-dashed border-slate-300 space-y-2"><p class="text-sm font-bold text-slate-600">표시할 비상식량/물품이 없습니다.</p></div>'; return; } if (currentSortMode === 'grouped') { const groups = groupItemsByProduct(filtered); listEl.innerHTML = groups.map(group => { const topStatus = group.primaryStatus, borderAccent = topStatus.status === 'expired' ? 'border-l-4 border-l-red-500' : topStatus.status === 'warning' ? 'border-l-4 border-l-amber-500' : 'border-l-4 border-l-emerald-500', firstBatch = group.batches[0], multiBadge = group.batches.length > 1 ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">' + group.batches.length + '개 기한 통합</span>' : ''; const batchRowsHtml = group.batches.map((b, idx) => '<div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 space-y-1.5"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-1.5 min-w-0"><span class="text-[10px] font-extrabold text-slate-400">#' + (idx + 1) + '</span><span class="text-[10px] font-bold px-1.5 py-0.5 rounded ' + b.statusInfo.badgeClass + '">' + b.statusInfo.label + '</span><span class="text-xs font-extrabold text-slate-800 truncate">' + escapeHtml(b.quantity) + '</span></div><div class="flex items-center gap-0.5 shrink-0"><button onclick="openItemModal(' + b.id + ')" class="p-1 text-slate-400 hover:text-blue-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button><button onclick="confirmDeleteItem(' + b.id + ', '' + escapeHtml(b.name) + '')" class="p-1 text-slate-400 hover:text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></div></div><div class="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-200/70"><div class="flex items-center justify-between"><span class="text-slate-400">유통기한</span><span class="font-bold text-slate-800">' + (b.expiryDate || '-') + '</span></div><div class="flex items-center justify-between"><span class="text-orange-600">소진시작</span><span class="font-bold text-orange-700">' + (b.consumeStartDate || '-') + '</span></div></div></div>').join(''); return '<div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 ' + borderAccent + '"><div class="flex justify-between items-start gap-2 mb-3"><div class="min-w-0 flex-1"><div class="flex flex-wrap items-center gap-1.5 mb-1"><span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">' + escapeHtml(group.category) + '</span>' + multiBadge + '</div><h3 class="text-base font-extrabold text-slate-900">' + escapeHtml(group.name) + '</h3></div><button onclick="openAddBatchModal(' + firstBatch.id + ')" class="px-2.5 py-1.5 text-[11px] font-bold text-orange-600 bg-orange-50 rounded-lg flex items-center gap-1 shrink-0"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i><span>기한추가</span></button></div><div class="space-y-2">' + batchRowsHtml + '</div></div>'; }).join(''); } else { const sortedIndividual = [...filtered].sort((a, b) => currentSortMode === 'consume' ? (a.consumeStartDate || a.expiryDate || '9999').localeCompare(b.consumeStartDate || b.expiryDate || '9999') : (a.expiryDate || '9999').localeCompare(b.expiryDate || '9999')); listEl.innerHTML = sortedIndividual.map(item => '<div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 border-l-4 ' + (item.statusInfo.status === 'expired' ? 'border-l-red-500' : item.statusInfo.status === 'warning' ? 'border-l-amber-500' : 'border-l-emerald-500') + '"><div class="flex justify-between items-start gap-2"><div class="min-w-0 flex-1"><div class="flex items-center gap-1.5 mb-1"><span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">' + escapeHtml(item.category) + '</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-md ' + item.statusInfo.badgeClass + '">' + item.statusInfo.label + '</span></div><h3 class="text-base font-extrabold text-slate-900">' + escapeHtml(item.name) + '</h3></div><div class="flex items-center gap-0.5"><button onclick="openItemModal(' + item.id + ')" class="p-1.5 text-slate-400 hover:text-blue-600"><i data-lucide="pencil" class="w-4 h-4"></i></button><button onclick="confirmDeleteItem(' + item.id + ', '' + escapeHtml(item.name) + '')" class="p-1.5 text-slate-400 hover:text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div><div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-100 text-xs"><div class="bg-slate-50 p-2 rounded-xl"><span class="block text-[10px] text-slate-400">단위/갯수</span><span class="font-bold text-slate-800">' + escapeHtml(item.quantity) + '</span></div><div class="bg-slate-50 p-2 rounded-xl"><span class="block text-[10px] text-slate-500">유통기한</span><span class="font-bold text-slate-900">' + (item.expiryDate || '-') + '</span></div><div class="bg-orange-50/70 p-2 rounded-xl"><span class="block text-[10px] text-orange-600">소진시작일</span><span class="font-bold text-orange-700">' + (item.consumeStartDate || '-') + '</span></div></div></div>').join(''); } lucide.createIcons(); }
-        function setFilterStatus(status) { currentStatusFilter = status; document.querySelectorAll('.stat-card').forEach(c => { c.classList.remove('border-slate-900'); c.classList.add('border-transparent'); }); const a = document.getElementById('stat-card-' + status); if(a){ a.classList.remove('border-transparent'); a.classList.add('border-slate-900'); } renderInventory(); }
-        function setFilterCategory(cat) { currentCategoryFilter = cat; document.querySelectorAll('.cat-chip').forEach(c => { c.className = (c.textContent.includes(cat) || (cat === '전체' && c.textContent.trim() === '전체')) ? 'cat-chip active px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white whitespace-nowrap transition' : 'cat-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap transition'; }); renderInventory(); }
-        function openItemModal(id = null, prefillData = null) { const modal = document.getElementById('item-modal'), title = document.getElementById('modal-title'), subtitle = document.getElementById('modal-subtitle'), form = document.getElementById('item-form'); form.reset(); subtitle.classList.add('hidden'); setPresetButtonActive(60); if (id) { const item = items.find(i => i.id === id); if (!item) return; title.textContent = '비상식량/물품 수정'; document.getElementById('item-id').value = item.id; document.getElementById('item-barcode').value = item.barcode || ''; document.getElementById('item-category').value = item.category; document.getElementById('item-name').value = item.name; document.getElementById('item-quantity').value = item.quantity; document.getElementById('item-expiry').value = item.expiryDate; document.getElementById('item-consume').value = item.consumeStartDate || ''; } else if (prefillData) { title.textContent = prefillData.isBatch ? '다른 유통기한 추가' : '새 비상식량/물품 추가'; if (prefillData.isBatch) { subtitle.textContent = "동일 제품('" + prefillData.name + "')의 새 유통기한 묶음을 등록합니다"; subtitle.classList.remove('hidden'); } document.getElementById('item-id').value = ''; document.getElementById('item-barcode').value = prefillData.barcode || ''; document.getElementById('item-category').value = prefillData.category || '식량'; document.getElementById('item-name').value = prefillData.name || ''; document.getElementById('item-quantity').value = prefillData.quantity || ''; } else { title.textContent = '새 비상식량/물품 추가'; document.getElementById('item-id').value = ''; } modal.classList.remove('hidden'); modal.classList.add('flex'); }
-        function openAddBatchModal(sourceItemId) { const s = items.find(i => i.id === sourceItemId); if (s) openItemModal(null, { isBatch: true, barcode: s.barcode || '', category: s.category, name: s.name, quantity: s.quantity }); }
-        function closeItemModal() { const m = document.getElementById('item-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function setPresetButtonActive(days) { currentConsumeOffsetDays = days; [90, 60, 30].forEach(d => { const btn = document.getElementById('preset-btn-' + d); if (btn) btn.className = d === days ? 'consume-preset-btn py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white border border-orange-500 transition' : 'consume-preset-btn py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition'; }); }
-        function applyConsumeOffset(days) { setPresetButtonActive(days); const expVal = document.getElementById('item-expiry').value; if (expVal) document.getElementById('item-consume').value = addDaysToDateStr(expVal, -days); }
-        function handleSaveItem(e) { e.preventDefault(); const idVal = document.getElementById('item-id').value, barcode = document.getElementById('item-barcode').value.trim(), category = document.getElementById('item-category').value, name = document.getElementById('item-name').value.trim(), quantity = document.getElementById('item-quantity').value.trim(), expiryDate = document.getElementById('item-expiry').value; let consumeStartDate = document.getElementById('item-consume').value || (expiryDate ? addDaysToDateStr(expiryDate, -60) : ''); if (idVal) { const idx = items.findIndex(i => i.id === Number(idVal)); if (idx !== -1) items[idx] = { id: Number(idVal), barcode, category, name, quantity, expiryDate, consumeStartDate }; showToast('항목이 수정되었습니다.'); } else { items.push({ id: Date.now(), barcode, category, name, quantity, expiryDate, consumeStartDate }); showToast('새 항목이 추가되었습니다.'); } saveItems(); renderInventory(); closeItemModal(); }
-        function confirmDeleteItem(id, name) { showConfirmModal('항목 삭제', "'" + name + "' 항목을 삭제하시겠습니까?", () => { items = items.filter(i => i.id !== id); saveItems(); renderInventory(); showToast('삭제되었습니다.'); }); }
-        function confirmResetSample() { showConfirmModal('샘플 초기화', '기본 샘플 데이터로 되돌리시겠습니까?', () => { items = getDefaultSampleData(); saveItems(); renderInventory(); showToast('초기화되었습니다.'); }); }
-        function openPrintPreview() { const enriched = items.map(item => ({ ...item, statusInfo: getExpiryStatus(item.expiryDate, item.consumeStartDate) })), groups = groupItemsByProduct(enriched); document.getElementById('preview-count').textContent = groups.length; const rowsHtml = groups.map(g => '<tr style="page-break-inside: avoid;"><td>' + escapeHtml(g.category) + '</td><td style="font-weight:700;">' + escapeHtml(g.name) + '</td><td>' + g.batches.map(b => escapeHtml(b.quantity)).join('<br>') + '</td><td>' + g.batches.map(b => b.expiryDate || '-').join('<br>') + '</td><td>' + g.batches.map(b => b.consumeStartDate || '-').join('<br>') + '</td><td style="text-align:center;">☐</td></tr>').join(''); document.getElementById('preview-table-body').innerHTML = rowsHtml; document.getElementById('print-table-body').innerHTML = rowsHtml; document.getElementById('print-date').textContent = '출력일: ' + new Date().toISOString().split('T')[0]; const m = document.getElementById('print-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-        function closePrintModal() { const m = document.getElementById('print-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function executePrint() { closePrintModal(); setTimeout(() => window.print(), 250); }
-        async function saveAsPDF() { executePrint(); }
-        function openBarcodeScanner(mode = 'fillModal') { barcodeScanMode = mode; const m = document.getElementById('barcode-modal'); m.classList.remove('hidden'); m.classList.add('flex'); try { if (typeof Html5Qrcode !== 'undefined') { html5QrCodeInstance = new Html5Qrcode("qr-reader"); html5QrCodeInstance.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 240, height: 120 } }, t => handleBarcodeDetected(t), ()=>{}).then(() => document.getElementById('scanner-placeholder').classList.add('hidden')).catch(()=>{}); } } catch(e){} }
-        function closeBarcodeScanner() { if (html5QrCodeInstance) html5QrCodeInstance.stop().then(() => { html5QrCodeInstance.clear(); html5QrCodeInstance = null; }).catch(()=>{}); const m = document.getElementById('barcode-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function handleBarcodeDetected(code) { if (!code) return; closeBarcodeScanner(); const matched = DEFAULT_BARCODE_DICT[code]; if (barcodeScanMode === 'quickAdd') openItemModal(null, { barcode: code, name: matched ? matched.name : '', category: matched ? matched.category : '식량', quantity: matched ? matched.unit : '' }); else { document.getElementById('item-barcode').value = code; if (matched) { document.getElementById('item-name').value = matched.name; document.getElementById('item-category').value = matched.category; document.getElementById('item-quantity').value = matched.unit; } } showToast('바코드(' + code + ') 입력 완료'); }
-        function updateNotificationBadge() { const alertItems = items.map(i => ({ ...i, statusInfo: getExpiryStatus(i.expiryDate, i.consumeStartDate) })).filter(i => i.statusInfo.status !== 'safe'); const badge = document.getElementById('notif-badge'); if (badge) { if (alertItems.length > 0) { badge.textContent = alertItems.length; badge.classList.remove('hidden'); } else badge.classList.add('hidden'); } }
-        function openNotificationModal() { const m = document.getElementById('notif-modal'); m.classList.remove('hidden'); m.classList.add('flex'); const alertItems = items.map(i => ({ ...i, statusInfo: getExpiryStatus(i.expiryDate, i.consumeStartDate) })).filter(i => i.statusInfo.status !== 'safe'); document.getElementById('notif-items-list').innerHTML = alertItems.length === 0 ? '<div class="p-6 text-center text-xs text-slate-400">임박한 물품이 없습니다.</div>' : alertItems.map(item => '<div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex justify-between items-center"><div><span class="text-[10px] font-bold px-1.5 py-0.5 rounded ' + item.statusInfo.badgeClass + '">' + item.statusInfo.label + '</span><p class="text-xs font-extrabold mt-1">' + escapeHtml(item.name) + '</p></div><button onclick="closeNotificationModal(); openItemModal(' + item.id + ');" class="px-2.5 py-1.5 bg-white border text-xs font-bold rounded-xl">관리</button></div>').join(''); }
-        function closeNotificationModal() { const m = document.getElementById('notif-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function saveNotifSettings() { showToast('알림 기준이 저장되었습니다.'); }
-        function requestPushPermission() { if ('Notification' in window) Notification.requestPermission(); }
-        function sendTestPushNotification() { showToast('테스트 알림을 확인했습니다.'); }
-        function openShareBackupModal() { const m = document.getElementById('share-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-        function closeShareBackupModal() { const m = document.getElementById('share-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function downloadBackupJSON() { const blob = new Blob([JSON.stringify({ app: 'SafeStock', items }, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'SafeStock_백업.json'; a.click(); }
-        function shareBackupFile() { downloadBackupJSON(); }
-        function shareTextChecklist() { const ta = document.createElement('textarea'); ta.value = items.map(i => i.name + ' (' + i.quantity + ') - ' + i.expiryDate).join('\n'); document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast('복사되었습니다.'); }
-        function exportCSV() { downloadBackupJSON(); }
-        function handleRestoreFile(e) { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = ev => { try { const p = JSON.parse(ev.target.result); if (p && Array.isArray(p.items)) { items = p.items; saveItems(); renderInventory(); closeShareBackupModal(); showToast('복원 완료!'); } } catch(err){} }; reader.readAsText(file); }
-        function renderManual() { document.getElementById('manual-accordion').innerHTML = MANUAL_DATA.map((m, idx) => '<div class="bg-white rounded-2xl border border-slate-200 overflow-hidden"><button onclick="document.getElementById('content-' + m.id + '').classList.toggle('hidden')" class="w-full p-4 text-left flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl ' + m.color + ' flex items-center justify-center"><i data-lucide="' + m.icon + '" class="w-5 h-5"></i></div><div><h3 class="text-sm font-extrabold">' + m.title + '</h3><p class="text-xs text-slate-500">' + m.summary + '</p></div></div></button><div id="content-' + m.id + '" class="' + (idx === 0 ? '' : 'hidden') + ' px-4 pb-4 pt-2 border-t bg-slate-50/50 text-xs space-y-1.5">' + m.steps.map((s, i) => '<p>' + (i + 1) + '. ' + s + '</p>').join('') + '</div></div>').join(''); }
-        function renderGoBag() { let st = {}; try { st = JSON.parse(localStorage.getItem(GOBAG_KEY)) || {}; } catch(e){} let cnt = 0; document.getElementById('gobag-list').innerHTML = GOBAG_ITEMS.map((t, i) => { if(st[i]) cnt++; return '<label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer"><input type="checkbox" ' + (st[i] ? 'checked' : '') + ' onchange="toggleGoBagItem(' + i + ')" class="mt-0.5"><span class="text-xs ' + (st[i] ? 'line-through text-slate-400' : '') + '">' + t + '</span></label>'; }).join(''); document.getElementById('gobag-progress').textContent = cnt + '/' + GOBAG_ITEMS.length + ' 완료'; }
-        function toggleGoBagItem(i) { let st = {}; try { st = JSON.parse(localStorage.getItem(GOBAG_KEY)) || {}; } catch(e){} st[i] = !st[i]; localStorage.setItem(GOBAG_KEY, JSON.stringify(st)); renderGoBag(); }
-        function loadEmergencyMemo() { try { const s = JSON.parse(localStorage.getItem(MEMO_KEY)); if (s) { document.getElementById('memo-shelter').value = s.shelter || ''; document.getElementById('memo-contacts').value = s.contacts || ''; } } catch(e){} }
-        function saveEmergencyMemo() { localStorage.setItem(MEMO_KEY, JSON.stringify({ shelter: document.getElementById('memo-shelter').value, contacts: document.getElementById('memo-contacts').value })); showToast('저장되었습니다.'); }
-        function switchTab(tab) { document.getElementById('tab-inventory').classList.toggle('hidden', tab !== 'inventory'); document.getElementById('tab-manual').classList.toggle('hidden', tab === 'inventory'); document.getElementById('fab-add').classList.toggle('hidden', tab !== 'inventory'); }
-        let toastTimeout; function showToast(msg) { const t = document.getElementById('toast'); document.getElementById('toast-msg').textContent = msg; t.classList.remove('opacity-0'); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => t.classList.add('opacity-0'), 2500); }
-        function showConfirmModal(title, desc, onConfirm) { document.getElementById('confirm-title').textContent = title; document.getElementById('confirm-desc').textContent = desc; document.getElementById('confirm-ok-btn').onclick = () => { closeConfirmModal(); onConfirm(); }; const m = document.getElementById('confirm-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
-        function closeConfirmModal() { const m = document.getElementById('confirm-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
-        function escapeHtml(text) { return text ? String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;") : ''; }
+        const STORAGE_KEY = 'safestock_items_v2';
+        const GOBAG_KEY = 'safestock_gobag_v1';
+        const MEMO_KEY = 'safestock_memo_v1';
+        const BARCODE_DICT_KEY = 'safestock_barcode_dict_v1';
+        const NOTIF_SETTINGS_KEY = 'safestock_notif_settings_v1';
+
+        let items = [];
+        let currentStatusFilter = 'all';
+        let currentCategoryFilter = '전체';
+        let currentSortMode = 'grouped'; // 'grouped' (동일품목 묶음), 'expiry' (유통기한순), 'consume' (소진시작일순)
+        let currentConsumeOffsetDays = 60;
+        let barcodeScanMode = 'fillModal';
+        let html5QrCodeInstance = null;
+
+        const DEFAULT_BARCODE_DICT = {
+            '8801056000011': { name: '제주 삼다수 (2L)', category: '식수/음료', unit: '6병 (1묶음)' },
+            '8801043014830': { name: '농심 신라면 멀티팩', category: '식량', unit: '1묶음 (5봉)' },
+            '8801047121015': { name: '동원 살코기 참치 (150g)', category: '식량', unit: '4캔' },
+            '8801007052113': { name: 'CJ 햇반 백미 (210g)', category: '식량', unit: '12개 (1박스)' },
+            '8801062638956': { name: '롯데 초코파이 정', category: '식량', unit: '1상자 (12입)' },
+            '8801117691202': { name: '오리온 초코바 에너지바', category: '식량', unit: '1박스' }
+        };
+
+        function addDaysToDateStr(baseDateStr, daysOffset) {
+            const d = baseDateStr ? new Date(baseDateStr) : new Date();
+            d.setDate(d.getDate() + daysOffset);
+            return d.toISOString().split('T')[0];
+        }
+
+        function getDefaultSampleData() {
+            const todayStr = new Date().toISOString().split('T')[0];
+            const makeItem = (id, category, name, quantity, expOffsetDays, barcode = '') => {
+                const exp = addDaysToDateStr(todayStr, expOffsetDays);
+                const consume = addDaysToDateStr(exp, -60);
+                return { id, category, name, quantity, expiryDate: exp, consumeStartDate: consume, barcode };
+            };
+
+            return [
+                makeItem(1, '식수/음료', '제주 삼다수 (2L)', '6병 (1묶음)', 45, '8801056000011'),
+                makeItem(2, '식수/음료', '제주 삼다수 (2L)', '12병 (2묶음)', 220, '8801056000011'),
+                makeItem(3, '식량', '동원 살코기 참치 (150g)', '10캔', 420, '8801047121015'),
+                makeItem(4, '식량', '농심 신라면 멀티팩', '2묶음 (10봉)', 22, '8801043014830'),
+                makeItem(5, '식량', 'CJ 햇반 백미 (210g)', '12개 (1박스)', 110, '8801007052113'),
+                makeItem(6, '구급약품', '종합감기약 & 해열진통제', '2통', -10, ''),
+                makeItem(7, '생필품/도구', '휴대용 부탄가스', '4개 (1팩)', 700, '')
+            ];
+        }
+
+        const MANUAL_DATA = [
+            {
+                id: 'war',
+                icon: 'siren',
+                color: 'text-red-600 bg-red-50',
+                title: '전쟁 · 공습 · 민방위 경보 시',
+                summary: '경보 발령 즉시 지하 대피소로 신속 이동',
+                steps: [
+                    '공습경보 사이렌(1분간 파상음)이 울리면 즉시 하던 일을 멈추고 가까운 지하 대피소(지하철역, 지하주차장 등)로 대피합니다.',
+                    '대피 전 가스밸브를 잠그고 전열기구 코드를 뽑습니다.',
+                    '화생방 공격 징후 시 방독면을 착용하거나 물수건으로 코와 입을 막고 고지대 및 건물 상층부 실내로 대피해 창문 틈을 테이프로 밀폐합니다.',
+                    '유언비어에 흔들리지 말고 KBS 라디오(FM 97.3MHz) 등 공식 재난방송을 청취합니다.'
+                ]
+            },
+            {
+                id: 'earthquake',
+                icon: 'activity',
+                color: 'text-amber-600 bg-amber-50',
+                title: '지진 발생 시 행동 요령',
+                summary: '탁자 아래로 들어가 머리를 보호하고 진동 멈춘 후 대피',
+                steps: [
+                    '강한 흔들림(약 1~2분) 동안 튼튼한 탁자 아래로 들어가 탁자 다리를 꼭 잡고 머리와 몸을 보호합니다.',
+                    '흔들림이 멈추면 가스와 전기를 차단하고, 출입문을 열어 퇴로를 확보합니다.',
+                    '엘리베이터는 절대 이용하지 말고 계단을 통해 운동장이나 공원 등 넓은 야외 공간으로 대피합니다.',
+                    '건물 외벽의 유리창이나 간판 낙하물에 주의하며 가방이나 손으로 머리를 보호합니다.'
+                ]
+            },
+            {
+                id: 'typhoon',
+                icon: 'cloud-rain-wind',
+                color: 'text-blue-600 bg-blue-50',
+                title: '태풍 · 집중호우 · 침수 시',
+                summary: '저지대·하천변 접근 금지 및 외출 자제',
+                steps: [
+                    '창문과 출입문을 단단히 잠그고, 노후 창문은 창틀과 유리 사이를 테이프로 고정해 흔들림을 줄입니다.',
+                    '하천변, 해안가, 지하차도, 반지하 주택 등 침수 위험 지역에서는 즉시 높은 곳으로 대피합니다.',
+                    '강풍으로 쓰러진 전신주나 가로등에 절대 가까이 가지 말고 119 또는 한전(123)에 신고합니다.',
+                    '단수에 대비해 욕조나 큰 통에 미리 생활용수를 받아둡니다.'
+                ]
+            },
+            {
+                id: 'blackout',
+                icon: 'zap-off',
+                color: 'text-purple-600 bg-purple-50',
+                title: '대규모 정전 · 단수 · 통신두절 시',
+                summary: '냉장고 개폐 최소화 및 비상식량 선입선출',
+                steps: [
+                    '정전 시 과전류 피해를 막기 위해 주요 가전제품의 전원 플러그를 뽑아두고 손전등이나 랜턴을 사용합니다.',
+                    '냉장고 문을 최대한 열지 않으면 냉기가 약 4~6시간 유지됩니다. 상하기 쉬운 냉장 식품부터 먼저 조리해 섭취합니다.',
+                    '식수는 성인 1인당 하루 최소 2L(음용 및 최소 취사용) 기준으로 배분하여 아껴 마십니다.',
+                    '휴대전화 배터리를 절약하기 위해 저전력 모드를 켜고 불필요한 앱을 종료합니다.'
+                ]
+            }
+        ];
+
+        const GOBAG_ITEMS = [
+            '생수 (500ml x 3~4병) 및 고열량 비상식량 (초코바, 통조림)',
+            '구급함 (소독약, 붕대, 밴드, 지사제, 진통제, 개인 상비약)',
+            '손전등(헤드랜턴) 및 여분 건전지',
+            '휴대용 라디오 (건전지식 또는 자가발전식)',
+            '보조배터리 (완충 상태 유지) 및 충전 케이블',
+            '신분증 사본, 현금 (소액권 위주), 비상연락처 수첩',
+            '보온포(은박 담요), 우비, 여벌 속옷 및 양말',
+            '호루라기, 다용도 칼(맥가이버칼), 면장갑, 마스크'
+        ];
+
+        window.onload = function() {
+            registerServiceWorker();
+            loadItems();
+            renderInventory();
+            renderManual();
+            renderGoBag();
+            loadEmergencyMemo();
+            updateNotificationBadge();
+            removeNetlifyBanner();
+            lucide.createIcons();
+        };
+
+        // Netlify 무료 호스팅 하단 광고 배너 자동 제거
+        function removeNetlifyBanner() {
+            const hideBanner = () => {
+                document.querySelectorAll('iframe[src*="netlify"], div[id*="netlify"], a[href*="netlify.com"]').forEach(el => {
+                    el.remove();
+                });
+            };
+            hideBanner();
+            setTimeout(hideBanner, 1000);
+            setTimeout(hideBanner, 3000);
+        }
+
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./sw.js').catch(err => {
+                    console.warn('Service Worker 등록 참고:', err);
+                });
+            }
+        }
+
+        function loadItems() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    items = Array.isArray(parsed) ? parsed : getDefaultSampleData();
+                } else {
+                    items = getDefaultSampleData();
+                    saveItems();
+                }
+            } catch (e) {
+                items = getDefaultSampleData();
+            }
+        }
+
+        function saveItems() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+                updateNotificationBadge();
+            } catch (e) {}
+        }
+
+        function getExpiryStatus(expiryDateStr, consumeStartDateStr) {
+            if (!expiryDateStr) return { status: 'safe', diffDays: 999, consumeDiffDays: 999, isConsumeStarted: false, label: '기한없음', badgeClass: 'bg-slate-100 text-slate-600' };
+            
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const exp = new Date(expiryDateStr);
+            exp.setHours(0, 0, 0, 0);
+            
+            const diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
+
+            let isConsumeStarted = false;
+            let consumeDiffDays = 999;
+            if (consumeStartDateStr) {
+                const con = new Date(consumeStartDateStr);
+                con.setHours(0, 0, 0, 0);
+                consumeDiffDays = Math.ceil((con - today) / (1000 * 60 * 60 * 24));
+                if (today >= con) isConsumeStarted = true;
+            }
+
+            if (diffDays < 0) {
+                return { status: 'expired', diffDays, consumeDiffDays, isConsumeStarted, label: `만료 (${Math.abs(diffDays)}일 지남)`, badgeClass: 'bg-red-100 text-red-700 border border-red-200' };
+            } else if (diffDays === 0) {
+                return { status: 'warning', diffDays: 0, consumeDiffDays, isConsumeStarted: true, label: '오늘 만료 (D-Day)', badgeClass: 'bg-red-500 text-white' };
+            } else if (diffDays <= 30) {
+                return { status: 'warning', diffDays, consumeDiffDays, isConsumeStarted: true, label: `임박 (D-${diffDays})`, badgeClass: 'bg-amber-100 text-amber-800 border border-amber-300' };
+            } else if (isConsumeStarted) {
+                return { status: 'warning', diffDays, consumeDiffDays, isConsumeStarted: true, label: `소진권장 (D-${diffDays})`, badgeClass: 'bg-orange-100 text-orange-800 border border-orange-300' };
+            } else {
+                return { status: 'safe', diffDays, consumeDiffDays, isConsumeStarted: false, label: `여유 (D-${diffDays})`, badgeClass: 'bg-emerald-100 text-emerald-800 border border-emerald-200' };
+            }
+        }
+
+        // 정렬/보기 모드 전환 ('grouped': 동일품목 묶음, 'expiry': 유통기한순, 'consume': 소진시작일순)
+        function setSortMode(mode) {
+            currentSortMode = mode;
+            ['grouped', 'expiry', 'consume'].forEach(m => {
+                const btn = document.getElementById(`sort-btn-${m}`);
+                if (!btn) return;
+                if (m === mode) {
+                    btn.className = 'sort-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-orange-500 text-white transition';
+                } else {
+                    btn.className = 'sort-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+                }
+            });
+            renderInventory();
+        }
+
+        // 동일 품목 그룹핑 유틸리티 (카테고리 + 식품명 기준 묶음, 내부는 유통기한 빠른 순)
+        function groupItemsByProduct(itemList) {
+            const groupMap = new Map();
+            itemList.forEach(item => {
+                const key = `${item.category}||${item.name.trim()}`;
+                if (!groupMap.has(key)) {
+                    groupMap.set(key, {
+                        key,
+                        category: item.category,
+                        name: item.name.trim(),
+                        batches: []
+                    });
+                }
+                groupMap.get(key).batches.push(item);
+            });
+
+            const groups = Array.from(groupMap.values());
+            groups.forEach(g => {
+                g.batches.sort((a, b) => a.statusInfo.diffDays - b.statusInfo.diffDays);
+                g.earliestDiffDays = g.batches[0].statusInfo.diffDays;
+                g.primaryStatus = g.batches[0].statusInfo;
+            });
+
+            // 그룹 간 정렬도 가장 빠른 유통기한 순으로 배치
+            groups.sort((a, b) => a.earliestDiffDays - b.earliestDiffDays);
+            return groups;
+        }
+
+        function renderInventory() {
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            const listEl = document.getElementById('inventory-list');
+            
+            let countAll = items.length;
+            let countSafe = 0;
+            let countWarning = 0;
+            let countExpired = 0;
+
+            const enrichedItems = items.map(item => {
+                const info = getExpiryStatus(item.expiryDate, item.consumeStartDate);
+                if (info.status === 'safe') countSafe++;
+                else if (info.status === 'warning') countWarning++;
+                else if (info.status === 'expired') countExpired++;
+                return { ...item, statusInfo: info };
+            });
+
+            document.getElementById('count-all').textContent = countAll;
+            document.getElementById('count-safe').textContent = countSafe;
+            document.getElementById('count-warning').textContent = countWarning;
+            document.getElementById('count-expired').textContent = countExpired;
+
+            const filtered = enrichedItems.filter(item => {
+                const matchStatus = currentStatusFilter === 'all' || item.statusInfo.status === currentStatusFilter;
+                const matchCat = currentCategoryFilter === '전체' || item.category === currentCategoryFilter;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery) || 
+                                    item.category.toLowerCase().includes(searchQuery) ||
+                                    item.quantity.toLowerCase().includes(searchQuery) ||
+                                    (item.barcode && item.barcode.includes(searchQuery));
+                return matchStatus && matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `
+                    <div class="bg-white rounded-2xl p-8 text-center border border-dashed border-slate-300 space-y-2">
+                        <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                            <i data-lucide="package-open" class="w-6 h-6"></i>
+                        </div>
+                        <p class="text-sm font-bold text-slate-600">표시할 비상식량/물품이 없습니다.</p>
+                        <p class="text-xs text-slate-400">우측 하단의 + 버튼 또는 바코드 스캔으로 항목을 추가해 보세요.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // 1) '품목 묶음' 모드: 동일 품목의 단위/갯수·유통기한·소진시작일 라인을 하나의 카드에 통합 표시
+            if (currentSortMode === 'grouped') {
+                const groups = groupItemsByProduct(filtered);
+                listEl.innerHTML = groups.map(group => {
+                    const topStatus = group.primaryStatus;
+                    const borderAccent = topStatus.status === 'expired' ? 'border-l-4 border-l-red-500' :
+                                         topStatus.status === 'warning' ? 'border-l-4 border-l-amber-500' :
+                                         'border-l-4 border-l-emerald-500';
+                    const firstBatch = group.batches[0];
+                    const multiBadge = group.batches.length > 1
+                        ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">${group.batches.length}개 기한 통합</span>`
+                        : '';
+
+                    const batchRowsHtml = group.batches.map((b, idx) => `
+                        <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="text-[10px] font-extrabold text-slate-400">#${idx + 1}</span>
+                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${b.statusInfo.badgeClass}">${b.statusInfo.label}</span>
+                                    <span class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(b.quantity)}</span>
+                                </div>
+                                <div class="flex items-center gap-0.5 shrink-0">
+                                    <button onclick="openItemModal(${b.id})" title="이 기한 항목 수정" class="p-1 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-md transition">
+                                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                    <button onclick="confirmDeleteItem(${b.id}, '${escapeHtml(b.name)} (${escapeHtml(b.quantity)})')" title="이 기한 항목 삭제" class="p-1 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md transition">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-[11px] pt-1 border-t border-slate-200/70">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-400 font-medium">유통기한</span>
+                                    <span class="font-bold text-slate-800">${b.expiryDate || '-'}</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-orange-600 font-medium">소진시작</span>
+                                    <span class="font-bold text-orange-700">${b.consumeStartDate || '-'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+
+                    return `
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 ${borderAccent} transition hover:shadow-md">
+                            <div class="flex justify-between items-start gap-2 mb-3">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(group.category)}</span>
+                                        ${multiBadge}
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-slate-900 break-keep">${escapeHtml(group.name)}</h3>
+                                </div>
+                                <button onclick="openAddBatchModal(${firstBatch.id})" title="같은 제품 다른 유통기한 추가" class="px-2.5 py-1.5 text-[11px] font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 rounded-lg transition flex items-center gap-1 shrink-0">
+                                    <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                                    <span>기한추가</span>
+                                </button>
+                            </div>
+                            <div class="space-y-2">
+                                ${batchRowsHtml}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            } else {
+                // 2) '유통기한순' 또는 '소진시작일순' 모드: 정확한 날짜 비교를 위해 개별 항목으로 분리 표기
+                const sortedIndividual = [...filtered].sort((a, b) => {
+                    if (currentSortMode === 'consume') {
+                        const cA = a.consumeStartDate || a.expiryDate || '9999-12-31';
+                        const cB = b.consumeStartDate || b.expiryDate || '9999-12-31';
+                        return cA.localeCompare(cB);
+                    }
+                    const eA = a.expiryDate || '9999-12-31';
+                    const eB = b.expiryDate || '9999-12-31';
+                    return eA.localeCompare(eB);
+                });
+
+                listEl.innerHTML = sortedIndividual.map(item => {
+                    const borderAccent = item.statusInfo.status === 'expired' ? 'border-l-4 border-l-red-500' :
+                                         item.statusInfo.status === 'warning' ? 'border-l-4 border-l-amber-500' :
+                                         'border-l-4 border-l-emerald-500';
+                    const sortHighlightExp = currentSortMode === 'expiry' ? 'ring-1 ring-slate-400 bg-slate-100' : 'bg-slate-50';
+                    const sortHighlightCon = currentSortMode === 'consume' ? 'ring-1 ring-orange-400 bg-orange-100/80' : 'bg-orange-50/70';
+
+                    return `
+                        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 ${borderAccent} transition hover:shadow-md">
+                            <div class="flex justify-between items-start gap-2">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(item.category)}</span>
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${item.statusInfo.badgeClass}">${item.statusInfo.label}</span>
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-slate-900 break-keep">${escapeHtml(item.name)}</h3>
+                                </div>
+                                <div class="flex items-center gap-0.5 shrink-0">
+                                    <button onclick="openAddBatchModal(${item.id})" title="같은 제품 다른 유통기한 추가" class="px-2 py-1.5 text-[11px] font-bold text-orange-600 bg-orange-50 hover:bg-orange-100 rounded-lg transition flex items-center gap-0.5 mr-0.5">
+                                        <i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i>
+                                        <span>기한추가</span>
+                                    </button>
+                                    <button onclick="openItemModal(${item.id})" title="수정" class="p-1.5 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition">
+                                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                                    </button>
+                                    <button onclick="confirmDeleteItem(${item.id}, '${escapeHtml(item.name)}')" title="삭제" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-slate-100 text-xs">
+                                <div class="bg-slate-50 p-2 rounded-xl">
+                                    <span class="block text-[10px] text-slate-400 font-semibold">단위/갯수</span>
+                                    <span class="font-bold text-slate-800 mt-0.5 block break-words">${escapeHtml(item.quantity)}</span>
+                                </div>
+                                <div class="${sortHighlightExp} p-2 rounded-xl">
+                                    <span class="block text-[10px] text-slate-500 font-semibold">유통기한</span>
+                                    <span class="font-bold text-slate-900 mt-0.5 block">${item.expiryDate || '-'}</span>
+                                </div>
+                                <div class="${sortHighlightCon} p-2 rounded-xl">
+                                    <span class="block text-[10px] text-orange-600 font-semibold">소진시작일</span>
+                                    <span class="font-bold text-orange-700 mt-0.5 block">${item.consumeStartDate || '-'}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        function setFilterStatus(status) {
+            currentStatusFilter = status;
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.classList.remove('border-slate-900');
+                card.classList.add('border-transparent');
+            });
+            const activeCard = document.getElementById(`stat-card-${status}`);
+            if (activeCard) {
+                activeCard.classList.remove('border-transparent');
+                activeCard.classList.add('border-slate-900');
+            }
+            renderInventory();
+        }
+
+        function setFilterCategory(category) {
+            currentCategoryFilter = category;
+            document.querySelectorAll('.cat-chip').forEach(chip => {
+                if (chip.textContent.includes(category) || (category === '전체' && chip.textContent.trim() === '전체')) {
+                    chip.className = 'cat-chip active px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white whitespace-nowrap transition';
+                } else {
+                    chip.className = 'cat-chip px-3 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-slate-200 whitespace-nowrap transition';
+                }
+            });
+            renderInventory();
+        }
+
+        function openItemModal(id = null, prefillData = null) {
+            const modal = document.getElementById('item-modal');
+            const title = document.getElementById('modal-title');
+            const subtitle = document.getElementById('modal-subtitle');
+            const form = document.getElementById('item-form');
+            
+            form.reset();
+            subtitle.classList.add('hidden');
+            setPresetButtonActive(60);
+
+            if (id) {
+                const item = items.find(i => i.id === id);
+                if (!item) return;
+                title.textContent = '비상식량/물품 수정';
+                document.getElementById('item-id').value = item.id;
+                document.getElementById('item-barcode').value = item.barcode || '';
+                document.getElementById('item-category').value = item.category;
+                document.getElementById('item-name').value = item.name;
+                document.getElementById('item-quantity').value = item.quantity;
+                document.getElementById('item-expiry').value = item.expiryDate;
+                document.getElementById('item-consume').value = item.consumeStartDate || '';
+            } else if (prefillData) {
+                title.textContent = prefillData.isBatch ? '다른 유통기한 추가' : '새 비상식량/물품 추가';
+                if (prefillData.isBatch) {
+                    subtitle.textContent = `동일 제품('${prefillData.name}')의 새 유통기한 묶음을 등록합니다`;
+                    subtitle.classList.remove('hidden');
+                }
+                document.getElementById('item-id').value = '';
+                document.getElementById('item-barcode').value = prefillData.barcode || '';
+                document.getElementById('item-category').value = prefillData.category || '식량';
+                document.getElementById('item-name').value = prefillData.name || '';
+                document.getElementById('item-quantity').value = prefillData.quantity || '';
+            } else {
+                title.textContent = '새 비상식량/물품 추가';
+                document.getElementById('item-id').value = '';
+            }
+            
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openAddBatchModal(sourceItemId) {
+            const source = items.find(i => i.id === sourceItemId);
+            if (!source) return;
+            openItemModal(null, {
+                isBatch: true,
+                barcode: source.barcode || '',
+                category: source.category,
+                name: source.name,
+                quantity: source.quantity
+            });
+        }
+
+        function closeItemModal() {
+            const modal = document.getElementById('item-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setPresetButtonActive(days) {
+            currentConsumeOffsetDays = days;
+            [90, 60, 30].forEach(d => {
+                const btn = document.getElementById(`preset-btn-${d}`);
+                if (!btn) return;
+                if (d === days) {
+                    btn.className = 'consume-preset-btn py-1.5 rounded-lg text-xs font-bold bg-orange-500 text-white border border-orange-500 transition';
+                } else {
+                    btn.className = 'consume-preset-btn py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+                }
+            });
+        }
+
+        function applyConsumeOffset(days) {
+            setPresetButtonActive(days);
+            const expVal = document.getElementById('item-expiry').value;
+            const consumeInput = document.getElementById('item-consume');
+            if (expVal) {
+                consumeInput.value = addDaysToDateStr(expVal, -days);
+            }
+        }
+
+        function handleSaveItem(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('item-id').value;
+            const barcode = document.getElementById('item-barcode').value.trim();
+            const category = document.getElementById('item-category').value;
+            const name = document.getElementById('item-name').value.trim();
+            const quantity = document.getElementById('item-quantity').value.trim();
+            const expiryDate = document.getElementById('item-expiry').value;
+            let consumeStartDate = document.getElementById('item-consume').value;
+
+            if (!consumeStartDate && expiryDate) {
+                consumeStartDate = addDaysToDateStr(expiryDate, -60);
+            }
+
+            if (barcode && name) {
+                saveBarcodeMapping(barcode, { name, category, unit: quantity });
+            }
+
+            if (idVal) {
+                const idx = items.findIndex(i => i.id === Number(idVal));
+                if (idx !== -1) {
+                    items[idx] = { id: Number(idVal), barcode, category, name, quantity, expiryDate, consumeStartDate };
+                    showToast('항목이 수정되었습니다.');
+                }
+            } else {
+                const newItem = {
+                    id: Date.now(),
+                    barcode,
+                    category,
+                    name,
+                    quantity,
+                    expiryDate,
+                    consumeStartDate
+                };
+                items.push(newItem);
+                showToast('새 항목이 추가되었습니다.');
+            }
+
+            saveItems();
+            renderInventory();
+            closeItemModal();
+        }
+
+        function confirmDeleteItem(id, name) {
+            showConfirmModal(
+                '항목 삭제',
+                `'${name}' 항목을 목록에서 삭제하시겠습니까?`,
+                () => {
+                    items = items.filter(i => i.id !== id);
+                    saveItems();
+                    renderInventory();
+                    showToast('항목이 삭제되었습니다.');
+                }
+            );
+        }
+
+        function confirmResetSample() {
+            showConfirmModal(
+                '샘플 데이터 초기화',
+                '현재 목록을 기본 샘플 데이터로 되돌리시겠습니까?',
+                () => {
+                    items = getDefaultSampleData();
+                    saveItems();
+                    renderInventory();
+                    showToast('샘플 데이터를 불러왔습니다.');
+                }
+            );
+        }
+
+        // 7. A4 세로 인쇄 & PDF 저장 (동일 품목 묶음 다중 라인 + 자동 줄바꿈/여백 맞춤)
+        function openPrintPreview() {
+            const enriched = items.map(item => ({
+                ...item,
+                statusInfo: getExpiryStatus(item.expiryDate, item.consumeStartDate)
+            }));
+            const groups = groupItemsByProduct(enriched);
+            document.getElementById('preview-count').textContent = groups.length;
+            
+            const rowsHtml = groups.map(g => {
+                const qtyLines = g.batches.map((b, i) => 
+                    `<div style="${i > 0 ? 'margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;' : ''}">${escapeHtml(b.quantity)}</div>`
+                ).join('');
+                const expLines = g.batches.map((b, i) => 
+                    `<div style="${i > 0 ? 'margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;' : ''}">${b.expiryDate || '-'}</div>`
+                ).join('');
+                const conLines = g.batches.map((b, i) => 
+                    `<div style="${i > 0 ? 'margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;' : ''}">${b.consumeStartDate || '-'}</div>`
+                ).join('');
+                const checkLines = g.batches.map((b, i) => 
+                    `<div style="${i > 0 ? 'margin-top:4px;padding-top:4px;border-top:1px dashed #cbd5e1;' : ''}">☐</div>`
+                ).join('');
+
+                return `
+                    <tr style="page-break-inside: avoid;">
+                        <td style="word-break: keep-all;">${escapeHtml(g.category)}</td>
+                        <td style="font-weight: 700; word-break: keep-all; overflow-wrap: break-word;">${escapeHtml(g.name)}</td>
+                        <td style="word-break: keep-all; overflow-wrap: break-word;">${qtyLines}</td>
+                        <td style="white-space: nowrap;">${expLines}</td>
+                        <td style="white-space: nowrap;">${conLines}</td>
+                        <td style="text-align: center;">${checkLines}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('preview-table-body').innerHTML = rowsHtml;
+            document.getElementById('print-table-body').innerHTML = rowsHtml;
+
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('print-date').textContent = `출력일: ${todayStr}`;
+
+            const shelter = document.getElementById('memo-shelter').value || '미입력';
+            const contacts = document.getElementById('memo-contacts').value || '미입력';
+            document.getElementById('print-contacts-summary').innerHTML = `
+                <p>• 지정 대피소: ${escapeHtml(shelter)}</p>
+                <p>• 비상 연락망: ${escapeHtml(contacts)}</p>
+            `;
+
+            const modal = document.getElementById('print-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePrintModal() {
+            const modal = document.getElementById('print-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function executePrint() {
+            closePrintModal();
+            showToast('와이파이 프린터 및 시스템 인쇄 창을 여는 중...');
+            setTimeout(() => {
+                window.print();
+            }, 250);
+        }
+
+        // A4 세로 규격(210mm x 297mm) 여백 및 자동 글자/줄바꿈 맞춤 PDF 저장
+        async function saveAsPDF() {
+            const btn = document.getElementById('btn-save-pdf');
+            const originalHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>A4 PDF 생성 중...</span>`;
+            lucide.createIcons();
+
+            try {
+                const printSource = document.querySelector('.print-only');
+                const pdfWrapper = document.createElement('div');
+                // A4 세로 인쇄 폭(186mm 기준 약 680px)에 맞춰 우측 잘림 원천 차단
+                pdfWrapper.style.width = '680px';
+                pdfWrapper.style.maxWidth = '680px';
+                pdfWrapper.style.boxSizing = 'border-box';
+                pdfWrapper.style.padding = '12px';
+                pdfWrapper.style.backgroundColor = '#ffffff';
+                pdfWrapper.style.color = '#0f172a';
+                pdfWrapper.style.fontFamily = "'Noto Sans KR', sans-serif";
+                pdfWrapper.innerHTML = printSource.innerHTML;
+
+                pdfWrapper.querySelectorAll('table').forEach(t => {
+                    t.style.width = '100%';
+                    t.style.tableLayout = 'fixed';
+                    t.style.borderCollapse = 'collapse';
+                    t.style.fontSize = '10.5px';
+                    t.style.lineHeight = '1.35';
+                });
+                pdfWrapper.querySelectorAll('th, td').forEach(cell => {
+                    cell.style.border = '1px solid #334155';
+                    cell.style.padding = '6px 6px';
+                    cell.style.wordBreak = 'keep-all';
+                    cell.style.overflowWrap = 'break-word';
+                    cell.style.verticalAlign = 'middle';
+                });
+                pdfWrapper.querySelectorAll('th').forEach(th => {
+                    th.style.backgroundColor = '#f1f5f9';
+                    th.style.fontWeight = 'bold';
+                });
+
+                const todayStr = new Date().toISOString().split('T')[0].replace(/-/g, '');
+                const fileName = `SafeStock_비상식량체크표_A4세로_${todayStr}.pdf`;
+
+                if (typeof html2pdf !== 'undefined') {
+                    const opt = {
+                        margin: [12, 12, 12, 12],
+                        filename: fileName,
+                        image: { type: 'jpeg', quality: 0.98 },
+                        html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', windowWidth: 720 },
+                        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                        pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+                    };
+                    await html2pdf().set(opt).from(pdfWrapper).save();
+                    closePrintModal();
+                    showToast(`A4 세로 PDF 저장 완료: ${fileName}`);
+                } else {
+                    executePrint();
+                }
+            } catch (err) {
+                console.error('PDF 생성 오류:', err);
+                showToast('PDF 파일 생성 중 오류가 발생했습니다.');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHtml;
+                lucide.createIcons();
+            }
+        }
+
+        // ==================== 바코드 스캔 및 상품명 자동 인식 ====================
+        function getBarcodeDict() {
+            try {
+                const custom = JSON.parse(localStorage.getItem(BARCODE_DICT_KEY)) || {};
+                return { ...DEFAULT_BARCODE_DICT, ...custom };
+            } catch (e) {
+                return DEFAULT_BARCODE_DICT;
+            }
+        }
+
+        function saveBarcodeMapping(code, info) {
+            try {
+                const custom = JSON.parse(localStorage.getItem(BARCODE_DICT_KEY)) || {};
+                custom[code] = info;
+                localStorage.setItem(BARCODE_DICT_KEY, JSON.stringify(custom));
+            } catch (e) {}
+        }
+
+        function openBarcodeScanner(mode = 'fillModal') {
+            barcodeScanMode = mode;
+            document.getElementById('manual-barcode-input').value = '';
+            const modal = document.getElementById('barcode-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            startCameraBarcodeScanner();
+        }
+
+        function closeBarcodeScanner() {
+            stopCameraBarcodeScanner();
+            const modal = document.getElementById('barcode-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function startCameraBarcodeScanner() {
+            const statusText = document.getElementById('scanner-status-text');
+            const placeholder = document.getElementById('scanner-placeholder');
+            
+            try {
+                if (typeof Html5Qrcode === 'undefined') {
+                    statusText.textContent = '카메라 모듈을 불러오지 못했습니다. 아래 직접 입력 또는 샘플을 이용해 주세요.';
+                    return;
+                }
+                html5QrCodeInstance = new Html5Qrcode("qr-reader");
+                await html5QrCodeInstance.start(
+                    { facingMode: "environment" },
+                    { fps: 10, qrbox: { width: 240, height: 120 } },
+                    (decodedText) => {
+                        handleBarcodeDetected(decodedText);
+                    },
+                    () => {}
+                );
+                placeholder.classList.add('hidden');
+            } catch (err) {
+                placeholder.classList.remove('hidden');
+                statusText.textContent = '카메라 권한이 제한된 환경입니다. 아래 직접 입력 또는 샘플 바코드를 눌러 테스트하세요.';
+            }
+        }
+
+        function stopCameraBarcodeScanner() {
+            if (html5QrCodeInstance) {
+                html5QrCodeInstance.stop().then(() => {
+                    html5QrCodeInstance.clear();
+                    html5QrCodeInstance = null;
+                }).catch(() => {
+                    html5QrCodeInstance = null;
+                });
+            }
+        }
+
+        async function handleBarcodeDetected(code) {
+            if (!code) {
+                showToast('바코드 번호를 입력해 주세요.');
+                return;
+            }
+            closeBarcodeScanner();
+
+            const existingItem = items.find(i => i.barcode === code);
+            const dict = getBarcodeDict();
+            let matched = existingItem 
+                ? { name: existingItem.name, category: existingItem.category, unit: existingItem.quantity }
+                : dict[code];
+
+            if (!matched) {
+                try {
+                    showToast('상품 정보를 조회하는 중...');
+                    const res = await fetch(`https://world.openfoodfacts.org/api/v0/product/${encodeURIComponent(code)}.json`);
+                    const data = await res.json();
+                    if (data && data.status === 1 && data.product && data.product.product_name) {
+                        matched = {
+                            name: data.product.product_name,
+                            category: '식량',
+                            unit: data.product.quantity || '1개'
+                        };
+                    }
+                } catch (e) {}
+            }
+
+            if (barcodeScanMode === 'quickAdd') {
+                openItemModal(null, {
+                    barcode: code,
+                    name: matched ? matched.name : '',
+                    category: matched ? matched.category : '식량',
+                    quantity: matched ? matched.unit : ''
+                });
+            } else {
+                document.getElementById('item-barcode').value = code;
+                if (matched) {
+                    if (!document.getElementById('item-name').value) document.getElementById('item-name').value = matched.name;
+                    if (matched.category) document.getElementById('item-category').value = matched.category;
+                    if (!document.getElementById('item-quantity').value && matched.unit) document.getElementById('item-quantity').value = matched.unit;
+                }
+            }
+
+            if (matched) {
+                showToast(`바코드 인식 완료: ${matched.name}`);
+            } else {
+                showToast(`바코드(${code}) 입력 완료! 식품명을 적어주세요.`);
+            }
+        }
+
+        // ==================== 유통기한 푸시 알림 센터 ====================
+        function getAlertItems() {
+            return items
+                .map(item => ({ ...item, statusInfo: getExpiryStatus(item.expiryDate, item.consumeStartDate) }))
+                .filter(item => item.statusInfo.status === 'expired' || item.statusInfo.status === 'warning')
+                .sort((a, b) => a.statusInfo.diffDays - b.statusInfo.diffDays);
+        }
+
+        function updateNotificationBadge() {
+            const alertItems = getAlertItems();
+            const badge = document.getElementById('notif-badge');
+            if (!badge) return;
+            if (alertItems.length > 0) {
+                badge.textContent = alertItems.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function openNotificationModal() {
+            const modal = document.getElementById('notif-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            const statusEl = document.getElementById('push-permission-status');
+            const enableBtn = document.getElementById('btn-enable-push');
+            if (!('Notification' in window)) {
+                statusEl.textContent = '이 브라우저는 시스템 푸시 알림을 지원하지 않습니다.';
+                enableBtn.classList.add('hidden');
+            } else if (Notification.permission === 'granted') {
+                statusEl.textContent = '✅ 푸시 알림이 활성화되어 있습니다.';
+                enableBtn.textContent = '허용됨';
+                enableBtn.className = 'px-3 py-1.5 bg-emerald-600 text-white text-xs font-bold rounded-xl';
+            } else if (Notification.permission === 'denied') {
+                statusEl.textContent = '⚠️ 브라우저 설정에서 알림이 차단되어 있습니다.';
+            } else {
+                statusEl.textContent = '알림을 켜면 소진시작일 및 만료 임박 안내를 받습니다.';
+            }
+
+            try {
+                const opts = JSON.parse(localStorage.getItem(NOTIF_SETTINGS_KEY));
+                if (opts) {
+                    document.getElementById('notif-opt-consume').checked = opts.consume !== false;
+                    document.getElementById('notif-opt-30').checked = opts.d30 !== false;
+                    document.getElementById('notif-opt-7').checked = opts.d7 !== false;
+                    document.getElementById('notif-opt-0').checked = opts.d0 !== false;
+                }
+            } catch (e) {}
+
+            const alertItems = getAlertItems();
+            const listEl = document.getElementById('notif-items-list');
+            if (alertItems.length === 0) {
+                listEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 bg-slate-50 rounded-2xl">현재 소진시작일이 도래했거나 유통기한이 임박한 물품이 없습니다.</div>`;
+            } else {
+                listEl.innerHTML = alertItems.map(item => `
+                    <div class="p-3 rounded-2xl border border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${item.statusInfo.badgeClass}">${item.statusInfo.label}</span>
+                                <span class="text-[11px] text-slate-500">${escapeHtml(item.quantity)}</span>
+                            </div>
+                            <p class="text-xs font-extrabold text-slate-900 mt-1">${escapeHtml(item.name)}</p>
+                            <p class="text-[11px] text-slate-500">유통기한: ${item.expiryDate} · 소진시작: ${item.consumeStartDate || '-'}</p>
+                        </div>
+                        <button onclick="closeNotificationModal(); openItemModal(${item.id});" class="px-2.5 py-1.5 bg-white border border-slate-300 text-slate-700 text-[11px] font-bold rounded-xl shrink-0">관리</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function closeNotificationModal() {
+            const modal = document.getElementById('notif-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveNotifSettings() {
+            const settings = {
+                consume: document.getElementById('notif-opt-consume').checked,
+                d30: document.getElementById('notif-opt-30').checked,
+                d7: document.getElementById('notif-opt-7').checked,
+                d0: document.getElementById('notif-opt-0').checked
+            };
+            localStorage.setItem(NOTIF_SETTINGS_KEY, JSON.stringify(settings));
+            showToast('알림 기준이 저장되었습니다.');
+        }
+
+        async function requestPushPermission() {
+            if (!('Notification' in window)) {
+                showToast('이 환경에서는 시스템 알림을 지원하지 않습니다.');
+                return;
+            }
+            try {
+                const permission = await Notification.requestPermission();
+                if (permission === 'granted') {
+                    showToast('푸시 알림이 활성화되었습니다!');
+                    openNotificationModal();
+                } else {
+                    showToast('알림 권한이 허용되지 않았습니다.');
+                }
+            } catch (e) {
+                showToast('알림 권한 요청 중 오류가 발생했습니다.');
+            }
+        }
+
+        function sendTestPushNotification() {
+            const alertItems = getAlertItems();
+            const topItem = alertItems[0];
+            const title = 'SafeStock 비상식량 선입선출 알림';
+            const body = topItem 
+                ? `[${topItem.statusInfo.label}] '${topItem.name}' (${topItem.quantity}) 우선 소진이 필요합니다!`
+                : '모든 비상식량의 유통기한이 여유로운 상태입니다.';
+
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification(title, { body });
+                showToast('테스트 푸시 알림을 발송했습니다.');
+            } else {
+                showToast(`미리보기 알림: ${body}`);
+            }
+        }
+
+        // ==================== 가족 간 데이터 백업 / 복원 / 공유 ====================
+        function openShareBackupModal() {
+            const modal = document.getElementById('share-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeShareBackupModal() {
+            const modal = document.getElementById('share-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function buildBackupPayload() {
+            return {
+                app: 'SafeStock',
+                version: '2.1',
+                exportedAt: new Date().toISOString(),
+                items,
+                memo: JSON.parse(localStorage.getItem(MEMO_KEY) || '{}'),
+                gobag: JSON.parse(localStorage.getItem(GOBAG_KEY) || '{}')
+            };
+        }
+
+        function downloadBackupJSON() {
+            const payload = JSON.stringify(buildBackupPayload(), null, 2);
+            const blob = new Blob([payload], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const today = new Date().toISOString().split('T')[0].replace(/-/g, '');
+            link.href = url;
+            link.download = `SafeStock_가족백업_${today}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('가족 공유용 백업 파일(.json)이 저장되었습니다.');
+        }
+
+        async function shareBackupFile() {
+            const payload = JSON.stringify(buildBackupPayload(), null, 2);
+            const today = new Date().toISOString().split('T')[0].replace(/-/g, '');
+            const fileName = `SafeStock_가족백업_${today}.json`;
+            const file = new File([payload], fileName, { type: 'application/json' });
+
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        title: '우리집 비상식량 백업 파일',
+                        text: 'SafeStock 앱에서 [가족 공유/백업 -> 복원]을 눌러 이 파일을 불러오세요.',
+                        files: [file]
+                    });
+                    return;
+                } catch (e) {}
+            }
+            downloadBackupJSON();
+            showToast('파일을 저장했습니다. 카카오톡/메시지로 가족에게 전송해 주세요!');
+        }
+
+        async function shareTextChecklist() {
+            const sorted = [...items].sort((a, b) => (a.expiryDate || '9999').localeCompare(b.expiryDate || '9999'));
+            const lines = sorted.map((i, idx) => `${idx + 1}. ${i.name} (${i.quantity}) - 유통기한: ${i.expiryDate} / 소진시작: ${i.consumeStartDate || '-'}`);
+            const text = `[우리집 비상식량·생존물품 현황]\n총 ${sorted.length}개 항목 (유통기한 임박순)\n\n${lines.join('\n')}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: '우리집 비상식량 현황',
+                        text
+                    });
+                    return;
+                } catch (e) {}
+            }
+
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            showToast('비상식량 현황 텍스트가 복사되었습니다. 카톡에 붙여넣기 하세요!');
+        }
+
+        function handleRestoreFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const mode = document.querySelector('input[name="restore-mode"]:checked').value;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || !Array.isArray(parsed.items)) {
+                        showToast('올바른 SafeStock 백업 파일이 아닙니다.');
+                        return;
+                    }
+
+                    if (mode === 'overwrite') {
+                        items = parsed.items;
+                    } else {
+                        const merged = parsed.items.map((item, idx) => ({
+                            ...item,
+                            id: Date.now() + idx
+                        }));
+                        items = [...items, ...merged];
+                    }
+
+                    if (parsed.memo) {
+                        localStorage.setItem(MEMO_KEY, JSON.stringify(parsed.memo));
+                        loadEmergencyMemo();
+                    }
+                    if (parsed.gobag) {
+                        localStorage.setItem(GOBAG_KEY, JSON.stringify(parsed.gobag));
+                        renderGoBag();
+                    }
+
+                    saveItems();
+                    renderInventory();
+                    closeShareBackupModal();
+                    showToast(`복원 완료! 총 ${items.length}개 항목이 반영되었습니다.`);
+                } catch (err) {
+                    showToast('파일을 읽는 중 오류가 발생했습니다.');
+                }
+                event.target.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        function exportCSV() {
+            if (items.length === 0) {
+                showToast('내보낼 데이터가 없습니다.');
+                return;
+            }
+            const headers = ['구분', '식품명', '단위/갯수', '유통기한', '소진시작일'];
+            const rows = items.map(i => [
+                `"${i.category}"`,
+                `"${i.name.replace(/"/g, '""')}"`,
+                `"${i.quantity.replace(/"/g, '""')}"`,
+                `"${i.expiryDate || ''}"`,
+                `"${i.consumeStartDate || ''}"`
+            ]);
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            const today = new Date().toISOString().split('T')[0];
+            link.setAttribute('href', url);
+            link.setAttribute('download', `비상식량_체크표_${today}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('CSV 파일이 다운로드되었습니다.');
+        }
+
+        function renderManual() {
+            const container = document.getElementById('manual-accordion');
+            container.innerHTML = MANUAL_DATA.map((m, idx) => `
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+                    <button onclick="toggleAccordion('${m.id}')" class="w-full p-4 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl ${m.color} flex items-center justify-center shrink-0">
+                                <i data-lucide="${m.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-extrabold text-slate-900">${m.title}</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">${m.summary}</p>
+                            </div>
+                        </div>
+                        <i id="chevron-${m.id}" data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform duration-200 ${idx === 0 ? 'rotate-180' : ''}"></i>
+                    </button>
+                    <div id="content-${m.id}" class="${idx === 0 ? '' : 'hidden'} px-4 pb-4 pt-1 border-t border-slate-100 bg-slate-50/50">
+                        <ul class="space-y-2 mt-2">
+                            ${m.steps.map((step, sIdx) => `
+                                <li class="flex items-start gap-2 text-xs text-slate-700 leading-relaxed">
+                                    <span class="w-4 h-4 rounded-full bg-slate-800 text-white text-[10px] font-bold flex items-center justify-center shrink-0 mt-0.5">${sIdx + 1}</span>
+                                    <span>${step}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAccordion(id) {
+            const content = document.getElementById(`content-${id}`);
+            const chevron = document.getElementById(`chevron-${id}`);
+            content.classList.toggle('hidden');
+            chevron.classList.toggle('rotate-180');
+        }
+
+        function renderGoBag() {
+            let checkedState = {};
+            try {
+                checkedState = JSON.parse(localStorage.getItem(GOBAG_KEY)) || {};
+            } catch (e) {}
+
+            const listEl = document.getElementById('gobag-list');
+            let completedCount = 0;
+
+            listEl.innerHTML = GOBAG_ITEMS.map((text, idx) => {
+                const isChecked = !!checkedState[idx];
+                if (isChecked) completedCount++;
+                return `
+                    <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-slate-50 cursor-pointer transition select-none">
+                        <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleGoBagItem(${idx})" 
+                            class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-slate-300">
+                        <span class="text-xs leading-snug ${isChecked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${text}</span>
+                    </label>
+                `;
+            }).join('');
+
+            document.getElementById('gobag-progress').textContent = `${completedCount}/${GOBAG_ITEMS.length} 완료`;
+        }
+
+        function toggleGoBagItem(idx) {
+            let checkedState = {};
+            try {
+                checkedState = JSON.parse(localStorage.getItem(GOBAG_KEY)) || {};
+            } catch (e) {}
+            checkedState[idx] = !checkedState[idx];
+            localStorage.setItem(GOBAG_KEY, JSON.stringify(checkedState));
+            renderGoBag();
+        }
+
+        function loadEmergencyMemo() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(MEMO_KEY));
+                if (saved) {
+                    document.getElementById('memo-shelter').value = saved.shelter || '';
+                    document.getElementById('memo-contacts').value = saved.contacts || '';
+                }
+            } catch (e) {}
+        }
+
+        function saveEmergencyMemo() {
+            const shelter = document.getElementById('memo-shelter').value.trim();
+            const contacts = document.getElementById('memo-contacts').value.trim();
+            localStorage.setItem(MEMO_KEY, JSON.stringify({ shelter, contacts }));
+            showToast('비상 대피소 및 연락처가 저장되었습니다.');
+        }
+
+        function switchTab(tabName) {
+            const invTab = document.getElementById('tab-inventory');
+            const manTab = document.getElementById('tab-manual');
+            const invBtn = document.getElementById('nav-btn-inventory');
+            const manBtn = document.getElementById('nav-btn-manual');
+            const fab = document.getElementById('fab-add');
+
+            if (tabName === 'inventory') {
+                invTab.classList.remove('hidden');
+                manTab.classList.add('hidden');
+                fab.classList.remove('hidden');
+                
+                invBtn.className = 'flex flex-col items-center justify-center gap-1 py-1 text-orange-600 font-bold transition';
+                manBtn.className = 'flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-700 font-medium transition';
+            } else {
+                invTab.classList.add('hidden');
+                manTab.classList.remove('hidden');
+                fab.classList.add('hidden');
+
+                manBtn.className = 'flex flex-col items-center justify-center gap-1 py-1 text-orange-600 font-bold transition';
+                invBtn.className = 'flex flex-col items-center justify-center gap-1 py-1 text-slate-400 hover:text-slate-700 font-medium transition';
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2500);
+        }
+
+        function showConfirmModal(title, desc, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-desc').textContent = desc;
+            const okBtn = document.getElementById('confirm-ok-btn');
+            okBtn.onclick = () => {
+                closeConfirmModal();
+                onConfirm();
+            };
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
     </script>
 </body>
 </html>
